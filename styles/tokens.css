@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Royal Ivory & Champagne Gold Design System
+   Pallavi & Awanish Wedding Invitation
+   ========================================================================== */
+
+:root {
+  /* Palette — Warm Ivory, Champagne Gold, Soft Blush, Muted Beige */
+  --bg-ivory: #FAF6EE;
+  --bg-ivory-soft: #FFFDF8;
+  --bg-ivory-warm: #F4ECE0;
+  --bg-beige: #EAE0CE;
+  --bg-beige-muted: #EFE7D8;
+
+  --gold-light: #DFC484;
+  --gold-champagne: #C59B47;
+  --gold-deep: #9E782B;
+  --gold-foil-gradient: linear-gradient(135deg, #DFC484 0%, #B88D38 45%, #E7D098 70%, #9E782B 100%);
+  --gold-border-subtle: rgba(197, 155, 71, 0.34);
+  --gold-border-rich: rgba(184, 141, 56, 0.62);
+
+  --blush-pale: #F6E7E7;
+  --blush-soft: #E9CACA;
+  --blush-rose: #D3A3A8;
+  --blush-deep: #AC7279;
+
+  /* Accessible Ink Colors (WCAG AA+ on Ivory) */
+  --ink-primary: #2D221B;
+  --ink-secondary: #534237;
+  --ink-muted: #726052;
+  --ink-gold-text: #85611B;
+
+  /* Status Colors (Muted, refined to fit royal palette) */
+  --status-success-bg: #EFF5EE;
+  --status-success-border: #7B9B74;
+  --status-success-ink: #2C4A26;
+  --status-error-bg: #F9EFEF;
+  --status-error-border: #B87070;
+  --status-error-ink: #6E2B2B;
+
+  /* Typography */
+  --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Alex Brush', 'Cormorant Garamond', Georgia, cursive;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Lora', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-hindi: 'Noto Serif Devanagari', 'Tiro Devanagari Hindi', 'Kohinoor Devanagari', serif;
+
+  /* Spacing & Layout */
+  --container-max: 1080px;
+  --section-pad-y: clamp(3.5rem, 7vw, 6rem);
+  --section-pad-x: clamp(1.1rem, 4vw, 2.25rem);
+
+  /* Elevation & Radius */
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 14px 40px -16px rgba(68, 48, 22, 0.14), 0 2px 10px -2px rgba(158, 120, 43, 0.08);
+  --shadow-soft: 0 8px 24px -10px rgba(68, 48, 22, 0.1);
+  --shadow-wax: 0 10px 26px rgba(72, 48, 14, 0.34), inset 0 2px 5px rgba(255, 245, 215, 0.55);
+
+  /* Motion */
+  --ease-royal: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 0.35s var(--ease-royal);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: var(--bg-ivory);
+  color: var(--ink-primary);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  background-color: var(--bg-ivory);
+  color: var(--ink-primary);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body.envelope-locked {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-deep);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

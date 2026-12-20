@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" width="600" height="720" role="img" aria-labelledby="coupleArtTitle">
+  <title id="coupleArtTitle">Pallavi and Awanish — Royal Ivory and Gold Couple Portrait Placeholder</title>
+  <defs>
+    <linearGradient id="bgIvory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDF9F1"/>
+      <stop offset="55%" stop-color="#F6EDE0"/>
+      <stop offset="100%" stop-color="#EFE3CF"/>
+    </linearGradient>
+    <radialGradient id="haloGlow" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#F5E7CE" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#EFE3CF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldFoil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DFC484"/>
+      <stop offset="50%" stop-color="#B88D38"/>
+      <stop offset="100%" stop-color="#9B7325"/>
+    </linearGradient>
+    <linearGradient id="blushPetals" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F4DADF"/>
+      <stop offset="100%" stop-color="#D7A7AE"/>
+    </linearGradient>
+    <linearGradient id="garmentIvory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#E7D8C0"/>
+    </linearGradient>
+    <linearGradient id="garmentBlush" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7E4E6"/>
+      <stop offset="100%" stop-color="#DFB6BC"/>
+    </linearGradient>
+    <linearGradient id="skinSilhouette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B48C50"/>
+      <stop offset="100%" stop-color="#8F6B35"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="720" fill="url(#bgIvory)"/>
+  <circle cx="300" cy="300" r="260" fill="url(#haloGlow)"/>
+
+  <!-- Subtle Mandala Backdrop -->
+  <g transform="translate(300, 290)" stroke="url(#goldFoil)" fill="none" opacity="0.26">
+    <circle r="215" stroke-width="1"/>
+    <circle r="190" stroke-width="0.7" stroke-dasharray="4 6"/>
+    <circle r="158" stroke-width="0.8"/>
+    <g stroke-width="0.75">
+      <path d="M0,-190 C28,-145 28,-115 0,-95 C-28,-115 -28,-145 0,-190 Z"/>
+      <path d="M0,-190 C28,-145 28,-115 0,-95 C-28,-115 -28,-145 0,-190 Z" transform="rotate(30)"/>
+      <path d="M0,-190 C28,-145 28,-115 0,-95 C-28,-115 -28,-145 0,-190 Z" transform="rotate(60)"/>
+      <path d="M0,-190 C28,-145 28,-115 0,-95 C-28,-115 -28,-145 0,-190 Z" transform="rotate(90)"/>
+      <path d="M0,-190 C28,-145 28,-115 0,-95 C-28,-115 -28,-145 0,-190 Z" transform="rotate(120)"/>
+      <path d="M0,-190 C28,-145 28,-115 0,-95 C-28,-115 -28,-145 0,-190 Z" transform="rotate(150)"/>
+      <path d="M0,-190 C28,-145 28,-115 0,-95 C-28,-115 -28,-145 0,-190 Z" transform="rotate(180)"/>
+      <path d="M0,-190 C28,-145 28,-115 0,-95 C-28,-115 -28,-145 0,-190 Z" transform="rotate(210)"/>
+      <path d="M0,-190 C28,-145 28,-115 0,-95 C-28,-115 -28,-145 0,-190 Z" transform="rotate(240)"/>
+      <path d="M0,-190 C28,-145 28,-115 0,-95 C-28,-115 -28,-145 0,-190 Z" transform="rotate(270)"/>
+      <path d="M0,-190 C28,-145 28,-115 0,-95 C-28,-115 -28,-145 0,-190 Z" transform="rotate(300)"/>
+      <path d="M0,-190 C28,-145 28,-115 0,-95 C-28,-115 -28,-145 0,-190 Z" transform="rotate(330)"/>
+    </g>
+  </g>
+
+  <!-- Scalloped Royal Arch -->
+  <path d="M84,656 L84,268 Q84,142 300,90 Q516,142 516,268 L516,656 Z" fill="none" stroke="url(#goldFoil)" stroke-width="1.6" opacity="0.65"/>
+  <path d="M98,644 L98,274 Q98,158 300,108 Q502,158 502,274 L502,644 Z" fill="none" stroke="url(#goldFoil)" stroke-width="0.9" stroke-dasharray="3 5" opacity="0.55"/>
+
+  <!-- Groom Silhouette (Right) -->
+  <g transform="translate(342, 232)">
+    <!-- Sherwani Body -->
+    <path d="M-48,142 C-54,104 -34,82 0,80 C34,82 54,104 48,142 L62,402 L-64,402 Z" fill="url(#garmentIvory)" stroke="url(#goldFoil)" stroke-width="1.4"/>
+    <!-- Sherwani Gold Placket & Collar -->
+    <path d="M-16,80 L0,96 L16,80 L16,66 C6,62 -6,62 -16,66 Z" fill="#EFE1C7" stroke="url(#goldFoil)" stroke-width="1.2"/>
+    <line x1="0" y1="96" x2="0" y2="275" stroke="url(#goldFoil)" stroke-width="1.6"/>
+    <!-- Buttons -->
+    <circle cx="0" cy="116" r="2.6" fill="url(#goldFoil)"/>
+    <circle cx="0" cy="138" r="2.6" fill="url(#goldFoil)"/>
+    <circle cx="0" cy="160" r="2.6" fill="url(#goldFoil)"/>
+    <circle cx="0" cy="182" r="2.6" fill="url(#goldFoil)"/>
+    <!-- Stole / Dupatta -->
+    <path d="M-38,88 C-46,148 -36,228 -18,288 L-6,282 C-20,222 -26,152 -20,86 Z" fill="url(#blushPetals)" opacity="0.72" stroke="url(#goldFoil)" stroke-width="0.9"/>
+    <!-- Head & Safa Turban -->
+    <ellipse cx="-2" cy="40" rx="22" ry="27" fill="url(#skinSilhouette)" opacity="0.92"/>
+    <path d="M-28,28 C-30,4 -16,-14 4,-12 C24,-10 34,8 28,32 C16,22 -8,20 -28,28 Z" fill="url(#garmentIvory)" stroke="url(#goldFoil)" stroke-width="1.3"/>
+    <path d="M-24,18 Q2,4 26,20" fill="none" stroke="url(#goldFoil)" stroke-width="1.5"/>
+    <!-- Kalgi (Turban Ornament) -->
+    <path d="M-6,-8 C-14,-28 -4,-44 4,-40 C0,-26 2,-16 -2,-7 Z" fill="url(#goldFoil)"/>
+    <circle cx="-3" cy="-9" r="3.5" fill="#D3A3A8" stroke="url(#goldFoil)" stroke-width="1"/>
+  </g>
+
+  <!-- Bride Silhouette (Left) -->
+  <g transform="translate(242, 254)">
+    <!-- Bridal Veil / Odhani -->
+    <path d="M2,-10 C-36,4 -62,48 -68,136 L-82,380 L48,380 L48,132 C46,56 30,8 2,-10 Z" fill="url(#garmentBlush)" opacity="0.58" stroke="url(#goldFoil)" stroke-width="1"/>
+    <!-- Lehenga Skirt & Blouse -->
+    <path d="M-36,128 C-40,94 -22,74 0,74 C22,74 40,94 36,128 L66,380 L-70,380 Z" fill="url(#garmentIvory)" stroke="url(#goldFoil)" stroke-width="1.4"/>
+    <path d="M-28,128 Q0,138 28,128" fill="none" stroke="url(#goldFoil)" stroke-width="1.4"/>
+    <!-- Lehenga Gold Embroidery Lines -->
+    <path d="M-44,240 Q-2,256 42,240" fill="none" stroke="url(#goldFoil)" stroke-width="1" opacity="0.7"/>
+    <path d="M-58,315 Q-2,334 56,315" fill="none" stroke="url(#goldFoil)" stroke-width="1.2" opacity="0.8"/>
+    <!-- Head & Hair Bun -->
+    <ellipse cx="2" cy="36" rx="20" ry="25" fill="url(#skinSilhouette)" opacity="0.92"/>
+    <circle cx="-12" cy="18" r="14" fill="#6F5027" opacity="0.72"/>
+    <!-- Maang Tikka & Bridal Dupatta Border -->
+    <path d="M-26,18 Q2,-6 28,22" fill="none" stroke="url(#goldFoil)" stroke-width="2.2"/>
+    <circle cx="4" cy="17" r="3.2" fill="url(#goldFoil)"/>
+    <!-- Delicate Necklace -->
+    <path d="M-12,72 Q0,86 14,72" fill="none" stroke="url(#goldFoil)" stroke-width="1.8"/>
+  </g>
+
+  <!-- Shared Varmala Garlands -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M218,348 Q242,396 268,348" stroke="url(#blushPetals)" stroke-width="7"/>
+    <path d="M218,348 Q242,396 268,348" stroke="url(#goldFoil)" stroke-width="1.2" stroke-dasharray="2 6"/>
+    <path d="M312,330 Q342,386 372,330" stroke="url(#blushPetals)" stroke-width="7"/>
+    <path d="M312,330 Q342,386 372,330" stroke="url(#goldFoil)" stroke-width="1.2" stroke-dasharray="2 6"/>
+  </g>
+
+  <!-- Bottom Lotus & Blush Floral Cluster -->
+  <g transform="translate(300, 622)">
+    <path d="M-160,12 Q-80,-8 0,10 Q80,-8 160,12" fill="none" stroke="url(#goldFoil)" stroke-width="1.3"/>
+    <g transform="translate(0, 6)">
+      <path d="M0,-26 C12,-14 14,4 0,14 C-14,4 -12,-14 0,-26 Z" fill="url(#blushPetals)" stroke="url(#goldFoil)" stroke-width="1"/>
+      <path d="M-6,-22 C-24,-18 -30,2 -14,14 C-4,6 -2,-8 -6,-22 Z" fill="#F8E8EA" stroke="url(#goldFoil)" stroke-width="0.9"/>
+      <path d="M6,-22 C24,-18 30,2 14,14 C4,6 2,-8 6,-22 Z" fill="#F8E8EA" stroke="url(#goldFoil)" stroke-width="0.9"/>
+      <circle cx="0" cy="-2" r="3.5" fill="url(#goldFoil)"/>
+    </g>
+    <circle cx="-86" cy="4" r="5" fill="#E9CACA" stroke="url(#goldFoil)" stroke-width="0.9"/>
+    <circle cx="86" cy="4" r="5" fill="#E9CACA" stroke="url(#goldFoil)" stroke-width="0.9"/>
+  </g>
+</svg>

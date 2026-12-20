@@ -1,0 +1,432 @@
+/**
+ * Main Application Entry Point
+ * Pallavi & Awanish Royal Wedding Invitation
+ */
+
+import { loadWeddingConfig } from './wedding-data.js';
+import { I18nManager } from './i18n.js';
+import { PetalField } from './petals.js';
+import { WeddingCountdown } from './countdown.js';
+import { initCalendarButtons } from './calendar.js';
+import { CeremoniesManager } from './ceremonies.js';
+import { RsvpManager } from './rsvp.js';
+import { WeddingMusicController } from './music.js';
+
+function initEnvelopeExperience({ petals, music }) {
+  const overlay = document.getElementById('envelopeOverlay');
+  const envelope = document.getElementById('royalEnvelope');
+  const openBtn = document.getElementById('openInviteBtn');
+  const waxSealBtn = document.getElementById('waxSealBtn');
+  const replayBtn = document.getElementById('replayEnvelopeBtn');
+
+  if (!overlay || !envelope) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let isTransitioning = false;
+
+  const openInvitation = () => {
+    if (isTransitioning) return;
+    isTransitioning = true;
+
+    // Start soft wedding music only after guest interaction
+    music.startAfterInteraction();
+    petals.triggerBurst(26);
+
+    envelope.classList.add('is-opening');
+
+    const revealDelay = reducedMotion ? 80 : 1250;
+    window.setTimeout(() => {
+      overlay.classList.add('is-dismissed');
+      document.body.classList.remove('envelope-locked');
+      isTransitioning = false;
+    }, revealDelay);
+  };
+
+  openBtn?.addEventListener('click', openInvitation);
+  waxSealBtn?.addEventListener('click', openInvitation);
+
+  replayBtn?.addEventListener('click', () => {
+    music.stopAndReset();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    envelope.classList.remove('is-opening');
+    overlay.classList.remove('is-dismissed');
+    document.body.classList.add('envelope-locked');
+  });
+}
+
+function initMobileNavigation() {
+  const menuBtn = document.getElementById('mobileMenuBtn');
+  const drawer = document.getElementById('mobileDrawer');
+  if (!menuBtn || !drawer) return;
+
+  const closeDrawer = () => {
+    drawer.hidden = true;
+    menuBtn.setAttribute('aria-expanded', 'false');
+  };
+
+  menuBtn.addEventListener('click', () => {
+    const willOpen = drawer.hidden;
+    drawer.hidden = !willOpen;
+    menuBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+  });
+
+  drawer.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeDrawer);
+  });
+}
+
+function initScrollReveal() {
+  const items = Array.from(document.querySelectorAll('.reveal-item'));
+  if (!('IntersectionObserver' in window)) {
+    items.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  const revealPassedItems = () => {
+    const thresholdY = window.innerHeight * 0.95;
+    items.forEach((el) => {
+      if (!el.classList.contains('is-visible')) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= thresholdY) {
+          el.classList.add('is-visible');
+        }
+      }
+    });
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+  );
+
+  items.forEach((el) => observer.observe(el));
+  window.addEventListener('scroll', revealPassedItems, { passive: true });
+  revealPassedItems();
+}
+
+function initCouplePhoto(config, i18n) {
+  const img = document.getElementById('couplePhotoImg');
+  const note = document.getElementById('couplePlaceholderNote');
+
+  if (img && config.couplePhoto?.src) {
+    img.src = config.couplePhoto.src;
+    const updateAlt = () => {
+      const lang = i18n.getLang();
+      img.alt = config.couplePhoto.alt[lang] || config.couplePhoto.alt.en;
+    };
+    updateAlt();
+    i18n.onChange(updateAlt);
+  }
+
+  if (note) {
+    note.hidden = !config.couplePhoto?.isPlaceholder;
+  }
+}
+
+function initVenueDirections(config) {
+  const btn = document.getElementById('directionsBtn');
+  if (btn && config.venue.googleMapsUrl) {
+    btn.href = config.venue.googleMapsUrl;
+  }
+
+  const venueNameEl = document.querySelector('.venue-name');
+  const venueAddrEl = document.querySelector('.venue-address');
+  const venueHindiEl = document.querySelector('.venue-hindi');
+
+  if (venueNameEl && config.venue.name.en) venueNameEl.textContent = config.venue.name.en;
+  if (venueAddrEl && config.venue.address.en) venueAddrEl.textContent = config.venue.address.en;
+  if (venueHindiEl) {
+    const hiLine = [config.venue.name.hi, config.venue.address.hi].filter(Boolean).join(' · ');
+    venueHindiEl.textContent = hiLine;
+    venueHindiEl.hidden = !hiLine;
+  }
+}
+
+function hydrateStaticDetails(config, i18n) {
+  const brideEn = config.couple.bride.en;
+  const groomEn = config.couple.groom.en;
+  const brideHi = config.couple.bride.hi;
+  const groomHi = config.couple.groom.hi;
+  const pairEn = `${brideEn} & ${groomEn}`;
+  const pairHi = `${brideHi} एवं ${groomHi}`;
+
+  document.title = `${pairEn} — Royal Wedding Invitation | ${config.date.display.en}`;
+
+  document.querySelectorAll('.wax-monogram, .monogram-emblem, .hero-monogram-text').forEach((el) => {
+    el.textContent = config.couple.monogram;
+  });
+
+  const innerNames = document.querySelector('.inner-card-names');
+  const innerDate = document.querySelector('.inner-card-date');
+  if (innerNames) innerNames.textContent = pairEn;
+  if (innerDate) innerDate.textContent = config.date.display.en;
+
+  const syncHeroDetails = () => {
+    const lang = i18n.getLang();
+    const isHi = lang === 'hi';
+
+    const brideNameEl = document.getElementById('heroBrideName');
+    const brideParentsEl = document.getElementById('heroBrideParents');
+    const brideGrandparentsEl = document.getElementById('heroBrideGrandparents');
+    const brideAddressEl = document.getElementById('heroBrideAddress');
+
+    if (brideNameEl) {
+      brideNameEl.textContent = isHi ? brideHi : brideEn;
+      brideNameEl.classList.toggle('hindi-text', isHi);
+    }
+    if (brideParentsEl) {
+      const pText = config.couple.bride.parents[lang] || config.couple.bride.parents.en;
+      brideParentsEl.textContent = pText ? `${i18n.t('heroDaughterOf')} ${pText}` : '';
+      brideParentsEl.hidden = !pText;
+      brideParentsEl.classList.toggle('hindi-text', isHi);
+    }
+    if (brideGrandparentsEl) {
+      const gText = config.couple.bride.grandparents[lang] || config.couple.bride.grandparents.en;
+      brideGrandparentsEl.textContent = gText ? `${i18n.t('heroGranddaughterOf')} ${gText}` : '';
+      brideGrandparentsEl.hidden = !gText;
+      brideGrandparentsEl.classList.toggle('hindi-text', isHi);
+    }
+    if (brideAddressEl) {
+      brideAddressEl.textContent = config.couple.bride.address || '';
+      brideAddressEl.hidden = !config.couple.bride.address;
+    }
+
+    const groomNameEl = document.getElementById('heroGroomName');
+    const groomParentsEl = document.getElementById('heroGroomParents');
+    const groomGrandparentsEl = document.getElementById('heroGroomGrandparents');
+    const groomAddressEl = document.getElementById('heroGroomAddress');
+
+    if (groomNameEl) {
+      groomNameEl.textContent = isHi ? groomHi : groomEn;
+      groomNameEl.classList.toggle('hindi-text', isHi);
+    }
+    if (groomParentsEl) {
+      const pText = config.couple.groom.parents[lang] || config.couple.groom.parents.en;
+      groomParentsEl.textContent = pText ? `${i18n.t('heroSonOf')} ${pText}` : '';
+      groomParentsEl.hidden = !pText;
+      groomParentsEl.classList.toggle('hindi-text', isHi);
+    }
+    if (groomGrandparentsEl) {
+      const gText = config.couple.groom.grandparents[lang] || config.couple.groom.grandparents.en;
+      groomGrandparentsEl.textContent = gText ? `${i18n.t('heroGrandsonOf')} ${gText}` : '';
+      groomGrandparentsEl.hidden = !gText;
+      groomGrandparentsEl.classList.toggle('hindi-text', isHi);
+    }
+    if (groomAddressEl) {
+      groomAddressEl.textContent = config.couple.groom.address || '';
+      groomAddressEl.hidden = !config.couple.groom.address;
+    }
+
+    const heroDateEl = document.getElementById('heroWeddingDate');
+    if (heroDateEl) {
+      heroDateEl.textContent = isHi ? config.date.display.hi : config.date.display.en;
+      heroDateEl.classList.toggle('hindi-text', isHi);
+    }
+  };
+  syncHeroDetails();
+  i18n.onChange(syncHeroDetails);
+
+  const saveDateSpans = document.querySelectorAll('.save-date-couple > span');
+  if (saveDateSpans.length >= 3) {
+    saveDateSpans[0].textContent = brideEn;
+    saveDateSpans[2].textContent = groomEn;
+  }
+
+  const dateNumeral = document.querySelector('.date-numeral');
+  const dateHindi = document.querySelector('.date-hindi');
+  if (dateNumeral) dateNumeral.textContent = config.date.display.en;
+  if (dateHindi) dateHindi.textContent = config.date.display.hi;
+
+  const captionNames = document.querySelector('.couple-caption-names');
+  const captionSub = document.querySelector('.couple-caption-sub');
+  if (captionNames) captionNames.textContent = pairEn;
+  if (captionSub) {
+    captionSub.textContent = [config.date.display.en, config.venue.address.en].filter(Boolean).join(' · ');
+  }
+
+  const closingCouple = document.querySelector('.closing-couple');
+  if (closingCouple) {
+    const syncCouple = () => {
+      const isHi = i18n.getLang() === 'hi';
+      closingCouple.textContent = isHi ? pairHi : pairEn;
+      closingCouple.classList.toggle('hindi-text', isHi);
+    };
+    syncCouple();
+    i18n.onChange(syncCouple);
+  }
+}
+
+function initClosingFamily(config, i18n) {
+  const titleEl = document.getElementById('closingFamilyTitle');
+  const listEl = document.getElementById('brideFamilyList');
+  const relativesBoard = document.getElementById('relativesBoard');
+  const relativesBoardGrid = document.getElementById('relativesBoardGrid');
+  const contactLine = document.getElementById('closingContactLine');
+  const contactListEl = document.getElementById('closingContactList');
+
+  const render = () => {
+    const lang = i18n.getLang();
+    if (titleEl) {
+      titleEl.textContent = config.family.title[lang] || config.family.title.en || "Bride's Family";
+      titleEl.classList.toggle('hindi-text', lang === 'hi');
+    }
+
+    if (listEl) {
+      listEl.innerHTML = '';
+      if (config.family.groups.length === 0) {
+        listEl.hidden = true;
+      } else {
+        listEl.hidden = false;
+        config.family.groups.forEach((group) => {
+          const groupWrap = document.createElement('div');
+          groupWrap.className = 'family-group';
+
+          const heading = document.createElement('p');
+          heading.className = `family-group-heading${lang === 'hi' ? ' hindi-text' : ''}`;
+          heading.textContent = group.label[lang] || group.label.en;
+          groupWrap.appendChild(heading);
+
+          const ul = document.createElement('ul');
+          ul.className = 'family-member-list';
+
+          group.members.forEach((member) => {
+            const li = document.createElement('li');
+            li.className = 'family-member-item';
+
+            const nameSpan = document.createElement('span');
+            nameSpan.className = `family-member-name${lang === 'hi' ? ' hindi-text' : ''}`;
+            nameSpan.textContent = lang === 'hi' ? member.nameHindi || member.name : member.name;
+            li.appendChild(nameSpan);
+
+            const relText = lang === 'hi' ? member.relationshipHindi || member.relationship : member.relationship;
+            if (relText) {
+              const relSpan = document.createElement('span');
+              relSpan.className = `family-member-relation${lang === 'hi' ? ' hindi-text' : ''}`;
+              relSpan.textContent = relText;
+              li.appendChild(relSpan);
+            }
+
+            ul.appendChild(li);
+          });
+
+          groupWrap.appendChild(ul);
+          listEl.appendChild(groupWrap);
+        });
+      }
+    }
+
+    const relatives = config.family.relatives || [];
+    if (relativesBoard && relativesBoardGrid) {
+      relativesBoardGrid.innerHTML = '';
+      if (relatives.length === 0) {
+        relativesBoard.hidden = true;
+      } else {
+        relativesBoard.hidden = false;
+        relatives.forEach((relative) => {
+          const card = document.createElement('div');
+          card.className = 'relative-board-item';
+
+          const nameEl = document.createElement('span');
+          nameEl.className = `relative-board-name${lang === 'hi' ? ' hindi-text' : ''}`;
+          nameEl.textContent = lang === 'hi' ? relative.nameHindi || relative.name : relative.name;
+          card.appendChild(nameEl);
+
+          const relText = lang === 'hi'
+            ? relative.relationshipHindi || relative.relationship
+            : relative.relationship;
+          if (relText) {
+            const relEl = document.createElement('span');
+            relEl.className = `relative-board-relation${lang === 'hi' ? ' hindi-text' : ''}`;
+            relEl.textContent = relText;
+            card.appendChild(relEl);
+          }
+
+          relativesBoardGrid.appendChild(card);
+        });
+      }
+    }
+
+    const phones = config.contact?.phones || [];
+    if (contactLine && contactListEl) {
+      contactListEl.innerHTML = '';
+      if (phones.length === 0) {
+        contactLine.hidden = true;
+      } else {
+        contactLine.hidden = false;
+        phones.forEach((entry) => {
+          const link = document.createElement('a');
+          link.className = 'closing-contact-pill';
+          link.href = `tel:${entry.number.replace(/[^\d+]/g, '')}`;
+
+          if (entry.label) {
+            const roleSpan = document.createElement('span');
+            roleSpan.className = `closing-contact-role${lang === 'hi' ? ' hindi-text' : ''}`;
+            roleSpan.textContent = `${entry.label[lang] || entry.label.en}:`;
+            link.appendChild(roleSpan);
+          }
+
+          const numSpan = document.createElement('span');
+          numSpan.className = 'closing-contact-number';
+          numSpan.textContent = entry.number;
+          link.appendChild(numSpan);
+
+          contactListEl.appendChild(link);
+        });
+      }
+    }
+  };
+
+  render();
+  i18n.onChange(render);
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  const i18n = new I18nManager('en');
+  i18n.applyDomTranslations();
+
+  const langBtn = document.getElementById('langToggleBtn');
+  langBtn?.addEventListener('click', () => i18n.toggle());
+
+  const petals = new PetalField(document.getElementById('petalCanvas'));
+
+  let config;
+  try {
+    config = await loadWeddingConfig();
+  } catch (err) {
+    console.error('Could not load ./data/wedding.json:', err);
+    initMobileNavigation();
+    initScrollReveal();
+    initEnvelopeExperience({ petals, music: { startAfterInteraction() {}, stopAndReset() {} } });
+    return;
+  }
+
+  hydrateStaticDetails(config, i18n);
+
+  const music = new WeddingMusicController(config, i18n);
+  music.init();
+
+  const countdown = new WeddingCountdown(config, i18n);
+  countdown.start();
+
+  initCalendarButtons(config);
+
+  const ceremonies = new CeremoniesManager(config, i18n);
+  ceremonies.init();
+
+  const rsvp = new RsvpManager(config, i18n);
+  rsvp.init();
+
+  initCouplePhoto(config, i18n);
+  initVenueDirections(config);
+  initClosingFamily(config, i18n);
+  initMobileNavigation();
+  initScrollReveal();
+  initEnvelopeExperience({ petals, music });
+});

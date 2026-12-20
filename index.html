@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FAF6EE" />
+  <title>Pallavi &amp; Awanish — Royal Wedding Invitation | 3 February 2027</title>
+  <meta name="description" content="You are cordially invited to celebrate the royal wedding of Pallavi &amp; Awanish on 3 February 2027 at Bagicha Banquet &amp; Hotel, Kanchanpur, Bihar." />
+  <meta property="og:title" content="Pallavi &amp; Awanish — Wedding Invitation" />
+  <meta property="og:description" content="॥ शुभ विवाह ॥ Join us on 3 February 2027 at Bagicha Banquet &amp; Hotel, Kanchanpur, Bihar." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Royal Serif + Clean Sans + Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/envelope.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body class="envelope-locked">
+  <!-- Ambient Floating Petals Layer -->
+  <canvas id="petalCanvas" class="petal-canvas" aria-hidden="true"></canvas>
+
+  <!-- ======================================================================
+       1. FULL-SCREEN ROYAL ENVELOPE OPENING EXPERIENCE
+       ====================================================================== -->
+  <div id="envelopeOverlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-labelledby="envelopeInviteTitle">
+    <div class="envelope-backdrop-ornament" aria-hidden="true"></div>
+
+    <div class="envelope-stage">
+      <!-- Top Invitation Greeting Above Envelope -->
+      <div class="envelope-header-text">
+        <p class="envelope-hindi-eyebrow hindi-text" data-i18n="envelopeInvitedHi">सादर आमंत्रण</p>
+        <h1 id="envelopeInviteTitle" class="envelope-cordial" data-i18n="envelopeInvited">You Are Cordially Invited</h1>
+      </div>
+
+      <!-- 3D Interactive Ivory Royal Envelope -->
+      <div id="royalEnvelope" class="royal-envelope">
+        <!-- Inner Rising Card Revealed Upon Opening -->
+        <div class="envelope-inner-card" aria-hidden="true">
+          <div class="inner-card-border">
+            <span class="inner-card-shubh hindi-text">॥ शुभ विवाह ॥</span>
+            <p class="inner-card-names gold-shimmer-text">Pallavi &amp; Awanish</p>
+            <p class="inner-card-date">3 February 2027</p>
+          </div>
+        </div>
+
+        <!-- Envelope Pocket Base -->
+        <div class="envelope-pocket">
+          <div class="envelope-gold-frame"></div>
+
+          <!-- Corner Blush Floral Accents (SVG) -->
+          <svg class="envelope-floral envelope-floral-tl" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M8,88 C16,52 38,24 84,10" fill="none" stroke="#C59B47" stroke-width="1.2" opacity="0.65"/>
+            <circle cx="24" cy="36" r="10" fill="#F2D7DA" stroke="#C59B47" stroke-width="0.9"/>
+            <circle cx="42" cy="22" r="7.5" fill="#F8E7E9" stroke="#C59B47" stroke-width="0.8"/>
+            <circle cx="15" cy="56" r="6.5" fill="#E9CACA" stroke="#C59B47" stroke-width="0.8"/>
+            <circle cx="24" cy="36" r="2.6" fill="#C59B47"/>
+          </svg>
+          <svg class="envelope-floral envelope-floral-br" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M92,12 C84,48 62,76 16,90" fill="none" stroke="#C59B47" stroke-width="1.2" opacity="0.65"/>
+            <circle cx="76" cy="64" r="10" fill="#F2D7DA" stroke="#C59B47" stroke-width="0.9"/>
+            <circle cx="58" cy="78" r="7.5" fill="#F8E7E9" stroke="#C59B47" stroke-width="0.8"/>
+            <circle cx="85" cy="44" r="6.5" fill="#E9CACA" stroke="#C59B47" stroke-width="0.8"/>
+            <circle cx="76" cy="64" r="2.6" fill="#C59B47"/>
+          </svg>
+
+          <!-- Envelope Diagonal Fold Lines -->
+          <svg class="envelope-folds" viewBox="0 0 440 280" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="0,0 220,152 0,280" fill="#F4ECDF" stroke="#D2B67B" stroke-width="0.9"/>
+            <polygon points="440,0 220,152 440,280" fill="#EFE5D5" stroke="#D2B67B" stroke-width="0.9"/>
+            <polygon points="0,280 220,136 440,280" fill="#FAF4E8" stroke="#C59B47" stroke-width="1.1"/>
+          </svg>
+        </div>
+
+        <!-- Envelope Top Flap -->
+        <div class="envelope-flap">
+          <svg class="envelope-flap-svg" viewBox="0 0 440 170" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="0,0 440,0 220,162" fill="#FFFBF2" stroke="#C59B47" stroke-width="1.3"/>
+            <polygon points="14,6 426,6 220,152" fill="none" stroke="#DFC484" stroke-width="0.9" opacity="0.8"/>
+          </svg>
+        </div>
+
+        <!-- Champagne-Gold Wax Seal (Interactive) -->
+        <button
+          id="waxSealBtn"
+          type="button"
+          class="wax-seal-btn"
+          aria-label="Break wax seal and open invitation"
+        >
+          <span class="wax-seal-ring">
+            <svg viewBox="0 0 120 120" class="wax-seal-svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="waxGrad" cx="38%" cy="32%" r="65%">
+                  <stop offset="0%" stop-color="#F0DC9E"/>
+                  <stop offset="45%" stop-color="#C9A048"/>
+                  <stop offset="85%" stop-color="#9B7322"/>
+                  <stop offset="100%" stop-color="#7B5816"/>
+                </radialGradient>
+              </defs>
+              <!-- Organic scalloped wax edge -->
+              <path
+                d="M60,4 C71,4 78,10 86,12 C95,14 103,20 107,29 C112,37 116,46 115,56 C116,66 112,77 107,86 C103,95 95,103 86,107 C77,112 68,116 58,115 C48,116 39,112 31,107 C22,102 15,94 11,85 C6,77 4,67 5,57 C4,47 7,37 12,29 C17,21 24,14 33,11 C42,8 50,4 60,4 Z"
+                fill="url(#waxGrad)"
+                stroke="#DFC484"
+                stroke-width="1.4"
+              />
+              <circle cx="60" cy="60" r="42" fill="none" stroke="#F7E8BA" stroke-width="1.2" opacity="0.78"/>
+              <circle cx="60" cy="60" r="37" fill="none" stroke="#855E15" stroke-width="0.9" opacity="0.6"/>
+            </svg>
+            <span class="wax-monogram">P &amp; A</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Primary Action Button -->
+      <div class="envelope-cta-wrap">
+        <button id="openInviteBtn" type="button" class="btn-royal-primary envelope-open-btn">
+          <span class="btn-ornament" aria-hidden="true">✦</span>
+          <span data-i18n="envelopeBtn">Open Your Invitation / निमंत्रण खोलें</span>
+          <span class="btn-ornament" aria-hidden="true">✦</span>
+        </button>
+        <p class="envelope-hint" data-i18n="envelopeSealHint">Tap the royal seal or button to open</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       STICKY NAVIGATION & LANGUAGE / MUSIC CONTROLS
+       ====================================================================== -->
+  <header id="siteHeader" class="site-header" aria-label="Invitation Navigation">
+    <div class="header-inner">
+      <a href="#welcome" class="brand-monogram" aria-label="Pallavi and Awanish Home">
+        <span class="monogram-emblem">P &amp; A</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Sections">
+        <a href="#welcome" data-i18n="navWelcome">Welcome</a>
+        <a href="#save-the-date" data-i18n="navSaveDate">Save the Date</a>
+        <a href="#ceremonies" data-i18n="navCeremonies">Ceremonies</a>
+        <a href="#couple" data-i18n="navGallery">Couple</a>
+        <a href="#venue" data-i18n="navVenue">Venue</a>
+        <a href="#rsvp" data-i18n="navRsvp">RSVP</a>
+      </nav>
+
+      <div class="header-controls">
+        <button
+          id="langToggleBtn"
+          type="button"
+          class="control-pill lang-pill"
+          data-i18n-aria="langToggleAria"
+          aria-label="Switch language to Hindi"
+        >
+          <span class="pill-dot" aria-hidden="true">अ</span>
+          <span data-i18n="langButtonLabel">हिन्दी</span>
+        </button>
+
+        <button
+          id="headerMusicBtn"
+          type="button"
+          class="control-pill music-pill"
+          aria-pressed="false"
+          data-i18n-aria="musicOffAria"
+          aria-label="Play background wedding music"
+        >
+          <span class="music-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span class="music-label" data-i18n="musicPlayLabel">Play Music</span>
+        </button>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          class="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobileDrawer" class="mobile-drawer" hidden aria-label="Mobile Sections">
+      <a href="#welcome" data-i18n="navWelcome">Welcome</a>
+      <a href="#save-the-date" data-i18n="navSaveDate">Save the Date</a>
+      <a href="#ceremonies" data-i18n="navCeremonies">Ceremonies</a>
+      <a href="#couple" data-i18n="navGallery">Couple</a>
+      <a href="#venue" data-i18n="navVenue">Venue</a>
+      <a href="#rsvp" data-i18n="navRsvp">RSVP</a>
+    </nav>
+  </header>
+
+  <!-- Floating Unobtrusive Music Control (Mobile & Desktop Bottom-Right) -->
+  <button
+    id="floatingMusicBtn"
+    type="button"
+    class="floating-music-btn"
+    aria-pressed="false"
+    data-i18n-aria="musicOffAria"
+    aria-label="Play background wedding music"
+  >
+    <span class="music-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span class="floating-music-text" data-i18n="musicPlayLabel">Play Music</span>
+  </button>
+
+  <!-- ======================================================================
+       MAIN INVITATION CONTENT
+       ====================================================================== -->
+  <main id="mainContent" class="main-content">
+
+    <!-- 2. MAIN WELCOME / INVITATION SECTION WITH CUSTOM MANDAP ARTWORK -->
+    <section id="welcome" class="section section-welcome">
+      <div class="container welcome-container">
+        <div class="invite-hero-card reveal-item">
+          <!-- Custom Watercolor Rajput Mandap Header Artwork -->
+          <div class="mandap-art-wrap" aria-hidden="true">
+            <img
+              src="./assets/images/mandap-header.jpg"
+              alt=""
+              class="mandap-art-img"
+            />
+          </div>
+
+          <div class="invite-hero-body">
+            <!-- Circular Monogram Crest -->
+            <div class="hero-monogram-crest" aria-hidden="true">
+              <span class="crest-dot"></span>
+              <span class="hero-monogram-text">P &amp; A</span>
+              <span class="crest-dot"></span>
+            </div>
+
+            <p class="invite-eyebrow" data-i18n="heroInviteEyebrow">Wedding Invitation</p>
+            <p class="shubh-vivah hindi-text" data-i18n="welcomeShubh">॥ शुभ विवाह ॥</p>
+
+            <!-- BRIDE FIRST -->
+            <div class="invite-person-block">
+              <h1 id="heroBrideName" class="invite-person-name">Pallavi</h1>
+              <p id="heroBrideParents" class="invite-person-parents"></p>
+              <p id="heroBrideGrandparents" class="invite-person-grandparents"></p>
+              <p id="heroBrideAddress" class="invite-person-address"></p>
+            </div>
+
+            <!-- Weds Divider -->
+            <div class="invite-weds-divider">
+              <span class="divider-line"></span>
+              <span class="invite-weds-word" data-i18n="heroWeds">Weds</span>
+              <span class="divider-line"></span>
+            </div>
+
+            <!-- GROOM SECOND -->
+            <div class="invite-person-block">
+              <h2 id="heroGroomName" class="invite-person-name">Awanish</h2>
+              <p id="heroGroomParents" class="invite-person-parents"></p>
+              <p id="heroGroomGrandparents" class="invite-person-grandparents"></p>
+              <p id="heroGroomAddress" class="invite-person-address"></p>
+            </div>
+
+            <div class="gold-divider invite-bottom-divider" aria-hidden="true">
+              <span class="divider-line"></span>
+              <span class="divider-motif">❖</span>
+              <span class="divider-line"></span>
+            </div>
+
+            <p class="invite-cordial-line" data-i18n="heroCordialInvite">
+              “cordially invite you to join the occasion of their joyous commitment on”
+            </p>
+            <p id="heroWeddingDate" class="invite-wedding-date">3 February 2027</p>
+
+            <div class="host-badge">
+              <span class="host-en">Hosted with love by the Bride’s Family</span>
+              <span class="host-sep" aria-hidden="true">·</span>
+              <span class="host-hi hindi-text">वधू पक्ष की ओर से स्नेहपूर्वक आमंत्रण</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SAVE THE DATE SECTION -->
+    <section id="save-the-date" class="section section-save-date">
+      <div class="container">
+        <div class="royal-card save-date-card reveal-item">
+          <div class="card-corner corner-tl" aria-hidden="true"></div>
+          <div class="card-corner corner-tr" aria-hidden="true"></div>
+          <div class="card-corner corner-bl" aria-hidden="true"></div>
+          <div class="card-corner corner-br" aria-hidden="true"></div>
+
+          <!-- <p class="section-eyebrow hindi-text" data-i18n="saveDateHeadingSub">शुभ तिथि सुरक्षित करें</p> -->
+          <h2 class="save-date-heading" data-i18n="saveDateHeading">SAVE THE DATE</h2>
+
+          <p class="save-date-couple">
+            <span>Pallavi</span>
+            <span class="heart-accent" aria-label="and">♥</span>
+            <span>Awanish</span>
+          </p>
+
+          <div class="save-date-badge">
+            <span class="date-numeral">3 February 2027</span>
+            <span class="date-hindi hindi-text">3 फरवरी 2027</span>
+          </div>
+
+          <p class="save-date-quote" data-i18n="saveDateQuote">
+            A beautiful day, a lifetime of memories.
+          </p>
+
+          <div class="calendar-actions">
+            <a
+              id="googleCalendarBtn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-royal-primary"
+            >
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                <line x1="3" y1="9" x2="21" y2="9" stroke="currentColor" stroke-width="1.7"/>
+                <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="1.7"/>
+                <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="1.7"/>
+              </svg>
+              <span data-i18n="btnGoogleCalendar">Save to Google Calendar</span>
+            </a>
+
+            <button id="downloadIcsBtn" type="button" class="btn-royal-outline">
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span data-i18n="btnIcsDownload">Download Calendar Reminder (.ics)</span>
+            </button>
+          </div>
+
+          <p class="calendar-footnote" data-i18n="calendarNote">
+            All-day calendar reminder · Ceremony timings will be updated once finalized
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LIVE IST COUNTDOWN TIMER -->
+    <section id="countdown" class="section section-countdown">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <p class="section-eyebrow" data-i18n="countdownSub">3 February 2027 · Indian Standard Time (IST)</p>
+          <h2 class="section-title" data-i18n="countdownHeading">Counting Down to Forever</h2>
+          <div class="gold-divider" aria-hidden="true">
+            <span class="divider-line"></span>
+            <span class="divider-motif">❖</span>
+            <span class="divider-line"></span>
+          </div>
+        </div>
+
+        <div id="countdownGrid" class="countdown-grid reveal-item" aria-live="polite">
+          <div class="countdown-tile">
+            <span id="cdDays" class="cd-number">00</span>
+            <span class="cd-label" data-i18n="unitDays">Days</span>
+          </div>
+          <div class="countdown-tile">
+            <span id="cdHours" class="cd-number">00</span>
+            <span class="cd-label" data-i18n="unitHours">Hours</span>
+          </div>
+          <div class="countdown-tile">
+            <span id="cdMinutes" class="cd-number">00</span>
+            <span class="cd-label" data-i18n="unitMinutes">Minutes</span>
+          </div>
+          <div class="countdown-tile">
+            <span id="cdSeconds" class="cd-number">00</span>
+            <span class="cd-label" data-i18n="unitSeconds">Seconds</span>
+          </div>
+        </div>
+
+        <div id="countdownBanner" class="countdown-banner royal-card" hidden>
+          <h3 id="countdownBannerTitle" class="banner-title hindi-text"></h3>
+          <p id="countdownBannerSubtitle" class="banner-subtitle"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. WEDDING CEREMONIES (EXPANDABLE & EDITABLE) -->
+    <section id="ceremonies" class="section section-ceremonies">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <p class="section-eyebrow" data-i18n="ceremoniesEyebrow">Sacred Celebrations</p>
+          <h2 class="section-title" data-i18n="ceremoniesHeading">Wedding Ceremonies</h2>
+          <div class="gold-divider" aria-hidden="true">
+            <span class="divider-line"></span>
+            <span class="divider-motif">❖</span>
+            <span class="divider-line"></span>
+          </div>
+          <p class="section-lead" data-i18n="ceremoniesLead">
+            Each ceremony celebrates love, family traditions, and auspicious blessings. Tap any ceremony below to view details.
+          </p>
+        </div>
+
+        <div id="ceremoniesList" class="ceremonies-list"></div>
+      </div>
+    </section>
+
+    <!-- 6. COUPLE PHOTOGRAPH SECTION -->
+    <section id="couple" class="section section-couple">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <p class="section-eyebrow" data-i18n="coupleEyebrow">The Bride &amp; Groom</p>
+          <h2 class="section-title" data-i18n="coupleHeading">Together Forever</h2>
+          <div class="gold-divider" aria-hidden="true">
+            <span class="divider-line"></span>
+            <span class="divider-motif">❖</span>
+            <span class="divider-line"></span>
+          </div>
+        </div>
+
+        <figure class="couple-frame-wrap reveal-item">
+          <div class="couple-ornamental-frame">
+            <!-- Blush & Gold Floral Frame Corners -->
+            <svg class="frame-floral frame-floral-tl" viewBox="0 0 110 110" aria-hidden="true">
+              <path d="M12,96 C20,56 44,24 96,12" fill="none" stroke="#C59B47" stroke-width="1.3"/>
+              <circle cx="28" cy="34" r="11" fill="#F4DADF" stroke="#C59B47" stroke-width="0.9"/>
+              <circle cx="48" cy="20" r="8" fill="#FAF0F1" stroke="#C59B47" stroke-width="0.8"/>
+              <circle cx="18" cy="56" r="7" fill="#E9CACA" stroke="#C59B47" stroke-width="0.8"/>
+              <circle cx="28" cy="34" r="2.8" fill="#C59B47"/>
+            </svg>
+            <svg class="frame-floral frame-floral-br" viewBox="0 0 110 110" aria-hidden="true">
+              <path d="M98,14 C90,54 66,86 14,98" fill="none" stroke="#C59B47" stroke-width="1.3"/>
+              <circle cx="82" cy="76" r="11" fill="#F4DADF" stroke="#C59B47" stroke-width="0.9"/>
+              <circle cx="62" cy="90" r="8" fill="#FAF0F1" stroke="#C59B47" stroke-width="0.8"/>
+              <circle cx="92" cy="54" r="7" fill="#E9CACA" stroke="#C59B47" stroke-width="0.8"/>
+              <circle cx="82" cy="76" r="2.8" fill="#C59B47"/>
+            </svg>
+
+            <div class="couple-photo-mat">
+              <img
+                id="couplePhotoImg"
+                src="./assets/images/couple-placeholder.svg"
+                alt="Pallavi and Awanish wedding portrait"
+                class="couple-photo-img"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <figcaption class="couple-caption">
+            <span class="couple-caption-names">Pallavi &amp; Awanish</span>
+            <span class="couple-caption-sub" data-i18n="coupleCaptionSub">3 February 2027 · Kanchanpur, Bihar</span>
+            <span id="couplePlaceholderNote" class="couple-placeholder-note" data-i18n="couplePlaceholderBadge">
+              Portrait Placeholder · Original Photo Proportions Preserved
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 7. VENUE AND DIRECTIONS -->
+    <section id="venue" class="section section-venue">
+      <div class="container">
+        <div class="royal-card venue-card reveal-item">
+          <div class="card-corner corner-tl" aria-hidden="true"></div>
+          <div class="card-corner corner-tr" aria-hidden="true"></div>
+          <div class="card-corner corner-bl" aria-hidden="true"></div>
+          <div class="card-corner corner-br" aria-hidden="true"></div>
+
+          <p class="section-eyebrow" data-i18n="venueEyebrow">Celebration Venue</p>
+          <h2 class="section-title" data-i18n="venueHeading">Venue &amp; Directions</h2>
+
+          <div class="venue-emblem" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="54" height="54">
+              <path d="M32,6 C21,6 13,14.5 13,25 C13,39.5 32,58 32,58 C32,58 51,39.5 51,25 C51,14.5 43,6 32,6 Z" fill="#F8ECEA" stroke="#C59B47" stroke-width="1.8"/>
+              <circle cx="32" cy="24" r="7" fill="#FFFDF8" stroke="#C59B47" stroke-width="1.5"/>
+            </svg>
+          </div>
+
+          <h3 class="venue-name">Bagicha Banquet &amp; Hotel</h3>
+          <p class="venue-address">Kanchanpur, Bihar 821015, India</p>
+          <p class="venue-hindi hindi-text">बगीचा बैंक्वेट एंड होटल · कंचनपुर, बिहार 821015, भारत</p>
+
+          <div class="venue-actions">
+            <a
+              id="directionsBtn"
+              href="https://www.google.com/maps/dir/?api=1&destination=Bagicha%20Banquet%20%26%20Hotel%2C%20Kanchanpur%2C%20Bihar%20821015%2C%20India"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-royal-primary"
+            >
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z" fill="currentColor"/>
+              </svg>
+              <span data-i18n="venueBtnDirections">Get Directions / रास्ता देखें</span>
+            </a>
+          </div>
+          <p class="venue-note" data-i18n="venueNote">Tap above to open turn-by-turn directions in Google Maps.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. RSVP SECTION -->
+    <section id="rsvp" class="section section-rsvp">
+      <div class="container">
+        <div class="royal-card rsvp-card reveal-item">
+          <div class="card-corner corner-tl" aria-hidden="true"></div>
+          <div class="card-corner corner-tr" aria-hidden="true"></div>
+          <div class="card-corner corner-bl" aria-hidden="true"></div>
+          <div class="card-corner corner-br" aria-hidden="true"></div>
+
+          <div class="section-header compact">
+            <p class="section-eyebrow" data-i18n="rsvpEyebrow">Kindly Respond</p>
+            <h2 class="section-title" data-i18n="rsvpHeading">RSVP</h2>
+            <p class="section-lead" data-i18n="rsvpLead">
+              Your gracious presence means the world to us. Please share your confirmation below.
+            </p>
+            <p id="rsvpDeadlineNote" class="rsvp-deadline-note" hidden></p>
+          </div>
+
+          <form
+            id="rsvpForm"
+            name="wedding-rsvp"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            novalidate
+            class="rsvp-form"
+          >
+            <input type="hidden" name="form-name" value="wedding-rsvp" />
+            <p class="sr-only">
+              <label>Don’t fill this out if you're human: <input name="bot-field" /></label>
+            </p>
+
+            <div class="form-group">
+              <label for="rsvpName" class="form-label">
+                <span data-i18n="rsvpNameLabel">Guest Name</span>
+                <span class="req-star" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="rsvpName"
+                name="guestName"
+                type="text"
+                required
+                autocomplete="name"
+                class="form-input"
+                data-i18n-placeholder="rsvpNamePlaceholder"
+                placeholder="Enter your full name"
+              />
+            </div>
+
+            <fieldset class="form-group fieldset-reset">
+              <legend class="form-label">
+                <span data-i18n="rsvpAttendanceLabel">Will you grace us with your presence?</span>
+                <span class="req-star" aria-hidden="true">*</span>
+              </legend>
+              <div class="attendance-options">
+                <label class="radio-card">
+                  <input type="radio" name="attendance" value="Yes" required />
+                  <span class="radio-card-body">
+                    <span class="radio-dot" aria-hidden="true"></span>
+                    <span data-i18n="rsvpYes">Yes, Joyfully Attending</span>
+                  </span>
+                </label>
+
+                <label class="radio-card">
+                  <input type="radio" name="attendance" value="No" required />
+                  <span class="radio-card-body">
+                    <span class="radio-dot" aria-hidden="true"></span>
+                    <span data-i18n="rsvpNo">Regretfully Unable to Attend</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form-group" id="guestCountGroup">
+              <label for="rsvpGuests" class="form-label" data-i18n="rsvpGuestsLabel">Number of Guests</label>
+              <select id="rsvpGuests" name="guestCount" class="form-input">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10+">10+</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="rsvpMessage" class="form-label" data-i18n="rsvpMessageLabel">Blessings or Note (Optional)</label>
+              <textarea
+                id="rsvpMessage"
+                name="message"
+                rows="3"
+                class="form-input form-textarea"
+                data-i18n-placeholder="rsvpMessagePlaceholder"
+                placeholder="Write a warm blessing or dietary/arrival note..."
+              ></textarea>
+            </div>
+
+            <div id="rsvpFeedback" class="rsvp-feedback" role="status" aria-live="polite" hidden></div>
+
+            <button id="rsvpSubmitBtn" type="submit" class="btn-royal-primary btn-full">
+              <span data-i18n="rsvpSubmitBtn">Send RSVP</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FINAL CLOSING SECTION -->
+    <footer id="closing" class="section section-closing">
+      <div class="container closing-container">
+        <!-- Subtle Animated Closing Mandap Silhouette -->
+        <div class="closing-mandap reveal-item" aria-hidden="true">
+          <svg viewBox="0 0 420 120" class="closing-mandap-svg">
+            <path d="M50,110 L50,58 Q50,24 210,10 Q370,24 370,58 L370,110" fill="none" stroke="#C59B47" stroke-width="1.2" opacity="0.6"/>
+            <path d="M70,110 L70,62 Q70,34 210,22 Q350,34 350,62 L350,110" fill="none" stroke="#DFC484" stroke-width="0.9" stroke-dasharray="3 4"/>
+            <path d="M90,56 Q150,78 210,56 Q270,78 330,56" fill="none" stroke="#D3A3A8" stroke-width="2" opacity="0.7"/>
+            <circle cx="150" cy="66" r="4" fill="#F2D5D8" stroke="#C59B47" stroke-width="0.8"/>
+            <circle cx="210" cy="56" r="5" fill="#F2D5D8" stroke="#C59B47" stroke-width="0.9"/>
+            <circle cx="270" cy="66" r="4" fill="#F2D5D8" stroke="#C59B47" stroke-width="0.8"/>
+            <!-- Small Diya -->
+            <circle cx="210" cy="92" r="10" fill="#FFE699" opacity="0.35" class="diya-glow-pulse"/>
+            <path d="M200,100 Q210,108 220,100 Z" fill="#C59B47"/>
+            <path d="M210,85 C213,91 213,96 210,98 C207,96 207,91 210,85 Z" fill="#E8A844" class="diya-flame"/>
+          </svg>
+        </div>
+
+        <p class="closing-blessings reveal-item" data-i18n="closingBlessings">With Love and Blessings,</p>
+        <h2 class="closing-couple gold-shimmer-text reveal-item" data-i18n="closingCouple">Pallavi &amp; Awanish</h2>
+
+        <p class="closing-quote-en reveal-item" data-i18n="closingMsgEn">
+          “Your presence will make our celebration even more special.”
+        </p>
+        <p class="closing-quote-hi hindi-text reveal-item" data-i18n="closingMsgHi">
+          “आपकी उपस्थिति हमारे इस शुभ अवसर को और भी यादगार बना देगी।”
+        </p>
+
+        <div id="closingFamilyCard" class="royal-card closing-family-card reveal-item">
+          <div class="card-corner corner-tl" aria-hidden="true"></div>
+          <div class="card-corner corner-tr" aria-hidden="true"></div>
+          <div class="card-corner corner-bl" aria-hidden="true"></div>
+          <div class="card-corner corner-br" aria-hidden="true"></div>
+
+          <p class="closing-family-eyebrow" data-i18n="closingWithLove">With Love &amp; Warmth</p>
+          <h3 id="closingFamilyTitle" class="closing-family-title">Bride’s Family</h3>
+          <p class="closing-family-welcome" data-i18n="closingFamilyWelcome">
+            Our doors and hearts are open to welcome you.
+          </p>
+          <p class="closing-family-welcome-hi hindi-text" data-i18n="closingFamilyWelcomeHi">
+            हमारे द्वार और हृदय आपके हार्दिक स्वागत के लिए सदैव खुले हैं।
+          </p>
+
+          <div id="brideFamilyList" class="family-directory" hidden></div>
+
+          <div id="relativesBoard" class="relatives-board" hidden>
+            <p class="relatives-board-heading" data-i18n="relativesBoardTitle">Relatives &amp; Family</p>
+            <div id="relativesBoardGrid" class="relatives-board-grid"></div>
+          </div>
+
+          <div id="closingContactLine" class="closing-contact" hidden>
+            <p class="closing-contact-heading" data-i18n="contactLabel">For assistance, contact:</p>
+            <div id="closingContactList" class="closing-contact-list"></div>
+          </div>
+        </div>
+
+        <p class="closing-host reveal-item">
+          With love, the bride’s family. <span aria-hidden="true">·</span> <span class="hindi-text">सस्नेह, वधू पक्ष।</span>
+        </p>
+
+        <div class="closing-actions reveal-item">
+          <button id="replayEnvelopeBtn" type="button" class="btn-text-link" data-i18n="replayEnvelope">
+            Replay Envelope Opening
+          </button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
