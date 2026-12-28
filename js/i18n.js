@@ -150,14 +150,14 @@ export const TRANSLATIONS = {
     heroGranddaughterOf: 'पौत्री -',
     heroGrandsonOf: 'पौत्र -',
     heroCordialInvite: '“इस शुभ एवं आनंदमय परिणय अवसर पर आपकी सादर उपस्थिति की अपेक्षा है”',
-    relativesBoardTitle: '',
+    relativesBoardTitle: 'दर्शनाभिलाषी',
     welcomeCouplePrimary: 'PALLAVI & AWANISH',
     welcomeCoupleSecondary: 'पल्लवी एवं अवनीश',
     welcomeMsgEn: 'We heartily welcome you to celebrate the beginning of our forever.',
     welcomeMsgHi:
       'आपका हार्दिक स्वागत है। हमारे जीवन के इस शुभ अवसर पर आपकी उपस्थिति हमारे लिए सौभाग्य की बात होगी।',
 
-    saveDateHeading: 'SAVE THE DATE',
+    saveDateHeading: 'मंगलमय शुरुआत के साक्षी बनें',
     saveDateHeadingSub: 'शुभ तिथि सुरक्षित करें',
     saveDateCouple: 'पल्लवी ♥ अवनीश',
     saveDateQuote: 'एक सुंदर दिन, और जीवन भर की अमूल्य यादें।',

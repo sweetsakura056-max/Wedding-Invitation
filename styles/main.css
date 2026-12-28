@@ -806,8 +806,14 @@ html[lang="hi"] .save-date-heading {
 
 .save-date-couple {
   margin: 1rem 0 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  gap: clamp(0.12rem, 1vw, 0.45rem);
   font-family: var(--font-script);
-  font-size: clamp(2.45rem, 7.2vw, 3.6rem);
+  font-size: clamp(1.68rem, 7.2vw, 3.6rem);
   font-weight: 400;
   letter-spacing: 0.02em;
   line-height: 1.25;
@@ -815,16 +821,21 @@ html[lang="hi"] .save-date-heading {
 
 .save-date-couple.hindi-text {
   font-family: var(--font-hindi);
-  font-size: clamp(1.85rem, 5.2vw, 2.65rem);
+  font-size: clamp(1.28rem, 5.2vw, 2.65rem);
   font-weight: 600;
   letter-spacing: 0;
   line-height: 1.65;
 }
 
+.save-date-couple .gold-shimmer-text {
+  padding-inline: 0.06em;
+}
+
 .save-date-couple .heart-accent {
   font-family: var(--font-serif);
-  font-size: 0.65em;
-  vertical-align: 0.08em;
+  font-size: 0.62em;
+  margin: 0 0.08em;
+  flex-shrink: 0;
 }
 
 .heart-accent {
