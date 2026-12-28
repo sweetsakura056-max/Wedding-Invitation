@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#FAF6EE" />
   <title>Pallavi &amp; Awanish — Royal Wedding Invitation | 3 February 2027</title>
-  <meta name="description" content="You are cordially invited to celebrate the royal wedding of Pallavi &amp; Awanish on 3 February 2027 at Bagicha Banquet &amp; Hotel, Kanchanpur, Bihar." />
+  <meta name="description" content="You are cordially invited to celebrate the royal wedding of Pallavi &amp; Awanish on 3 February 2027 at Bagicha Banquet &amp; Hotel, Kanchanpur, Dehri-on-Sone, Bihar 821015, India." />
   <meta property="og:title" content="Pallavi &amp; Awanish — Wedding Invitation" />
-  <meta property="og:description" content="॥ शुभ विवाह ॥ Join us on 3 February 2027 at Bagicha Banquet &amp; Hotel, Kanchanpur, Bihar." />
+  <meta property="og:description" content="॥ शुभ विवाह ॥ Join us on 3 February 2027 at Bagicha Banquet &amp; Hotel, Kanchanpur, Dehri-on-Sone, Bihar 821015, India." />
   <meta property="og:type" content="website" />
 
   <!-- Google Fonts: Royal Serif + Clean Sans + Devanagari -->
@@ -146,16 +146,18 @@
       </nav>
 
       <div class="header-controls">
-        <button
-          id="langToggleBtn"
-          type="button"
-          class="control-pill lang-pill"
-          data-i18n-aria="langToggleAria"
-          aria-label="Switch language to Hindi"
-        >
-          <span class="pill-dot" aria-hidden="true">अ</span>
-          <span data-i18n="langButtonLabel">हिन्दी</span>
-        </button>
+        <div class="lang-control-wrap">
+          <button
+            id="langToggleBtn"
+            type="button"
+            class="control-pill lang-pill"
+            data-i18n-aria="langToggleAria"
+            aria-label="Switch language to Hindi"
+          >
+            <span class="pill-dot" aria-hidden="true">अ</span>
+            <span data-i18n="langButtonLabel">हिन्दी</span>
+          </button>
+        </div>
 
         <button
           id="headerMusicBtn"
@@ -194,6 +196,22 @@
       <a href="#rsvp" data-i18n="navRsvp">RSVP</a>
     </nav>
   </header>
+
+  <div
+    id="langHintTooltip"
+    class="lang-hint-tooltip"
+    role="status"
+    aria-live="polite"
+    hidden
+  >
+    <span class="lang-hint-text" data-i18n="langHintText">हिन्दी में देखने के लिए यहाँ टैप करें</span>
+    <button
+      id="langHintCloseBtn"
+      type="button"
+      class="lang-hint-close"
+      aria-label="Dismiss language hint"
+    >×</button>
+  </div>
 
   <!-- Floating Unobtrusive Music Control (Mobile & Desktop Bottom-Right) -->
   <button
@@ -442,7 +460,7 @@
 
           <figcaption class="couple-caption">
             <span class="couple-caption-names gold-shimmer-text">Pallavi &amp; Awanish</span>
-            <span class="couple-caption-sub" data-i18n="coupleCaptionSub">3 February 2027 · Kanchanpur, Bihar</span>
+            <span class="couple-caption-sub" data-i18n="coupleCaptionSub">3 February 2027 · Kanchanpur, Dehri-on-Sone, Bihar</span>
             <span id="couplePlaceholderNote" class="couple-placeholder-note" data-i18n="couplePlaceholderBadge">
               Portrait Placeholder · Original Photo Proportions Preserved
             </span>
@@ -471,13 +489,13 @@
           </div>
 
           <h3 class="venue-name">Bagicha Banquet &amp; Hotel</h3>
-          <p class="venue-address">Kanchanpur, Bihar 821015, India</p>
-          <p class="venue-hindi hindi-text">बगीचा बैंक्वेट एंड होटल · कंचनपुर, बिहार 821015, भारत</p>
+          <p class="venue-address">Kanchanpur, Dehri-on-Sone, Bihar 821015, India</p>
+          
 
           <div class="venue-actions">
             <a
               id="directionsBtn"
-              href="https://www.google.com/maps/dir/?api=1&destination=Bagicha%20Banquet%20%26%20Hotel%2C%20Kanchanpur%2C%20Bihar%20821015%2C%20India"
+              href="https://www.google.com/maps/dir/?api=1&destination=Bagicha%20Banquet%20%26%20Hotel%2C%20Kanchanpur%2C%20Dehri-on-Sone%2C%20Bihar%20821015%2C%20India"
               target="_blank"
               rel="noopener noreferrer"
               class="btn-royal-primary"

@@ -103,6 +103,97 @@
   gap: 0.5rem;
 }
 
+.lang-control-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.lang-pill.is-hinted {
+  animation: langPillPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes langPillPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(197, 155, 71, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(197, 155, 71, 0);
+  }
+}
+
+.lang-hint-tooltip {
+  position: fixed;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  z-index: 980;
+  width: max-content;
+  max-width: min(260px, calc(100vw - 24px));
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem 0.55rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gold-champagne);
+  background: var(--bg-ivory-soft);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.35;
+  box-shadow: var(--shadow-card);
+  opacity: 1;
+  transition: opacity 0.3s ease, transform 0.3s var(--ease-royal);
+}
+
+.lang-hint-tooltip[hidden] {
+  display: none;
+}
+
+.lang-hint-tooltip.is-entering {
+  opacity: 0;
+  transform: translateX(-50%) translateY(-6px);
+}
+
+.lang-hint-tooltip::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: var(--hint-arrow-left, 50%);
+  transform: translateX(-50%) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background: var(--bg-ivory-soft);
+  border-left: 1px solid var(--gold-champagne);
+  border-top: 1px solid var(--gold-champagne);
+}
+
+.lang-hint-text {
+  font-family: var(--font-hindi);
+}
+
+.lang-hint-close {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--blush-pale);
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lang-hint-close:hover {
+  background: var(--blush-soft);
+}
+
 .control-pill {
   display: inline-flex;
   align-items: center;

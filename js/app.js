@@ -12,7 +12,82 @@ import { CeremoniesManager } from './ceremonies.js';
 import { RsvpManager } from './rsvp.js';
 import { WeddingMusicController } from './music.js';
 
-function initEnvelopeExperience({ petals, music }) {
+function initLanguageHint() {
+  const tooltip = document.getElementById('langHintTooltip');
+  const langBtn = document.getElementById('langToggleBtn');
+  const closeBtn = document.getElementById('langHintCloseBtn');
+  if (!tooltip || !langBtn) {
+    return { show() {}, hide() {} };
+  }
+
+  let autoHideTimer = null;
+  let showTimer = null;
+  let dismissed = false;
+
+  const positionTooltip = () => {
+    if (tooltip.hidden) return;
+    const btnRect = langBtn.getBoundingClientRect();
+    const tipWidth = tooltip.offsetWidth || 220;
+    const vw = window.innerWidth;
+    const pad = 12;
+
+    const btnCenterX = btnRect.left + btnRect.width / 2;
+    const minCenter = pad + tipWidth / 2;
+    const maxCenter = vw - pad - tipWidth / 2;
+    const clampedCenter = Math.max(minCenter, Math.min(maxCenter, btnCenterX));
+
+    tooltip.style.top = `${Math.round(btnRect.bottom + 10)}px`;
+    tooltip.style.left = `${Math.round(clampedCenter)}px`;
+
+    const tipLeft = clampedCenter - tipWidth / 2;
+    const arrowLeft = Math.max(14, Math.min(tipWidth - 14, btnCenterX - tipLeft));
+    tooltip.style.setProperty('--hint-arrow-left', `${Math.round(arrowLeft)}px`);
+  };
+
+  const hide = (remember = false) => {
+    window.clearTimeout(showTimer);
+    window.clearTimeout(autoHideTimer);
+    langBtn.classList.remove('is-hinted');
+    tooltip.classList.add('is-entering');
+    window.setTimeout(() => {
+      tooltip.hidden = true;
+    }, 280);
+    if (remember) {
+      dismissed = true;
+    }
+  };
+
+  const show = () => {
+    if (dismissed) return;
+    window.clearTimeout(showTimer);
+    showTimer = window.setTimeout(() => {
+      if (dismissed) return;
+      tooltip.hidden = false;
+      tooltip.classList.add('is-entering');
+      positionTooltip();
+      langBtn.classList.add('is-hinted');
+      window.requestAnimationFrame(() => {
+        positionTooltip();
+        window.requestAnimationFrame(() => {
+          tooltip.classList.remove('is-entering');
+        });
+      });
+      autoHideTimer = window.setTimeout(() => hide(true), 8000);
+    }, 2650);
+  };
+
+  langBtn.addEventListener('click', () => hide(true));
+  closeBtn?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    hide(true);
+  });
+  window.addEventListener('resize', positionTooltip, { passive: true });
+  window.addEventListener('scroll', positionTooltip, { passive: true });
+
+  return { show, hide };
+}
+
+function initEnvelopeExperience({ petals, music, langHint }) {
   const overlay = document.getElementById('envelopeOverlay');
   const envelope = document.getElementById('royalEnvelope');
   const openBtn = document.getElementById('openInviteBtn');
@@ -39,6 +114,7 @@ function initEnvelopeExperience({ petals, music }) {
       overlay.classList.add('is-dismissed');
       document.body.classList.remove('envelope-locked');
       isTransitioning = false;
+      langHint?.show();
     }, revealDelay);
   };
 
@@ -130,7 +206,7 @@ function initCouplePhoto(config, i18n) {
   }
 }
 
-function initVenueDirections(config) {
+function initVenueDirections(config, i18n) {
   const btn = document.getElementById('directionsBtn');
   if (btn && config.venue.googleMapsUrl) {
     btn.href = config.venue.googleMapsUrl;
@@ -140,13 +216,29 @@ function initVenueDirections(config) {
   const venueAddrEl = document.querySelector('.venue-address');
   const venueHindiEl = document.querySelector('.venue-hindi');
 
-  if (venueNameEl && config.venue.name.en) venueNameEl.textContent = config.venue.name.en;
-  if (venueAddrEl && config.venue.address.en) venueAddrEl.textContent = config.venue.address.en;
-  if (venueHindiEl) {
-    const hiLine = [config.venue.name.hi, config.venue.address.hi].filter(Boolean).join(' · ');
-    venueHindiEl.textContent = hiLine;
-    venueHindiEl.hidden = !hiLine;
-  }
+  const syncVenue = () => {
+    const isHi = i18n.getLang() === 'hi';
+    if (venueNameEl) {
+      venueNameEl.textContent = isHi
+        ? config.venue.name.hi || config.venue.name.en
+        : config.venue.name.en;
+      venueNameEl.classList.toggle('hindi-text', isHi);
+    }
+    if (venueAddrEl) {
+      venueAddrEl.textContent = isHi
+        ? config.venue.address.hi || config.venue.address.en
+        : config.venue.address.en;
+      venueAddrEl.classList.toggle('hindi-text', isHi);
+    }
+    if (venueHindiEl) {
+      const hiLine = [config.venue.name.hi, config.venue.address.hi].filter(Boolean).join(' · ');
+      venueHindiEl.textContent = hiLine;
+      venueHindiEl.hidden = isHi || !hiLine;
+    }
+  };
+
+  syncVenue();
+  i18n.onChange(syncVenue);
 }
 
 function hydrateStaticDetails(config, i18n) {
@@ -281,7 +373,17 @@ function hydrateStaticDetails(config, i18n) {
     i18n.onChange(syncCaptionNames);
   }
   if (captionSub) {
-    captionSub.textContent = [config.date.display.en, config.venue.address.en].filter(Boolean).join(' · ');
+    const syncCaptionSub = () => {
+      const isHi = i18n.getLang() === 'hi';
+      const dateText = isHi ? config.date.display.hi : config.date.display.en;
+      const addrText = isHi
+        ? config.venue.address.hi || config.venue.address.en
+        : config.venue.address.en;
+      captionSub.textContent = [dateText, addrText].filter(Boolean).join(' · ');
+      captionSub.classList.toggle('hindi-text', isHi);
+    };
+    syncCaptionSub();
+    i18n.onChange(syncCaptionSub);
   }
 
   const closingCouple = document.querySelector('.closing-couple');
@@ -427,6 +529,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const langBtn = document.getElementById('langToggleBtn');
   langBtn?.addEventListener('click', () => i18n.toggle());
 
+  const langHint = initLanguageHint();
   const petals = new PetalField(document.getElementById('petalCanvas'));
 
   let config;
@@ -436,7 +539,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     console.error('Could not load ./data/wedding.json:', err);
     initMobileNavigation();
     initScrollReveal();
-    initEnvelopeExperience({ petals, music: { startAfterInteraction() {}, stopAndReset() {} } });
+    initEnvelopeExperience({
+      petals,
+      music: { startAfterInteraction() {}, stopAndReset() {} },
+      langHint,
+    });
     return;
   }
 
@@ -457,9 +564,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   rsvp.init();
 
   initCouplePhoto(config, i18n);
-  initVenueDirections(config);
+  initVenueDirections(config, i18n);
   initClosingFamily(config, i18n);
   initMobileNavigation();
   initScrollReveal();
-  initEnvelopeExperience({ petals, music });
+  initEnvelopeExperience({ petals, music, langHint });
 });

@@ -12,6 +12,7 @@ export const TRANSLATIONS = {
     navRsvp: 'RSVP',
     langToggleAria: 'Switch language to Hindi',
     langButtonLabel: 'हिन्दी',
+    langHintText: 'हिन्दी में देखने के लिए यहाँ टैप करें',
     musicPlayLabel: 'Play Music',
     musicPauseLabel: 'Pause Music',
     musicOnAria: 'Pause background wedding music',
@@ -76,7 +77,7 @@ export const TRANSLATIONS = {
     coupleEyebrow: 'The Bride & Groom',
     coupleHeading: 'Together Forever',
     couplePlaceholderBadge: 'Portrait Placeholder · Original Photo Proportions Preserved',
-    coupleCaptionSub: '3 February 2027 · Kanchanpur, Bihar',
+    coupleCaptionSub: '3 February 2027 · Kanchanpur, Dehri-on-Sone, Bihar',
 
     venueEyebrow: 'Celebration Venue',
     venueHeading: 'Venue & Directions',
@@ -128,6 +129,7 @@ export const TRANSLATIONS = {
     navRsvp: 'उपस्थिति',
     langToggleAria: 'Switch language to English',
     langButtonLabel: 'English',
+    langHintText: 'Tap here to switch back to English',
     musicPlayLabel: 'संगीत चलाएं',
     musicPauseLabel: 'संगीत रोकें',
     musicOnAria: 'पृष्ठभूमि संगीत रोकें',
@@ -192,7 +194,7 @@ export const TRANSLATIONS = {
     coupleEyebrow: 'वर एवं वधू',
     coupleHeading: 'साथ जीवन भर का',
     couplePlaceholderBadge: 'अस्थायी चित्र · वास्तविक फोटो का अनुपात सुरक्षित रहेगा',
-    coupleCaptionSub: '3 फरवरी 2027 · कंचनपुर, बिहार',
+    coupleCaptionSub: '3 फरवरी 2027 · कंचनपुर, डेहरी-ऑन-सोन, बिहार',
 
     venueEyebrow: 'समारोह स्थल',
     venueHeading: 'स्थान एवं दिशा-निर्देश',

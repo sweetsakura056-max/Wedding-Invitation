@@ -113,8 +113,10 @@
   ],
   "venue": {
     "name": "Bagicha Banquet & Hotel",
-    "address": "Kanchanpur, Bihar 821015, India",
-    "googleMapsUrl": "https://www.google.com/maps/dir/?api=1&destination=Bagicha%20Banquet%20%26%20Hotel%2C%20Kanchanpur%2C%20Bihar%20821015%2C%20India"
+    "nameHindi": "बगीचा बैंक्वेट एंड होटल",
+    "address": "Kanchanpur, Dehri-on-Sone, Bihar 821015, India",
+    "addressHindi": "कंचनपुर, डेहरी-ऑन-सोन, बिहार 821015, भारत",
+    "googleMapsUrl": "https://www.google.com/maps/dir/?api=1&destination=Bagicha%20Banquet%20%26%20Hotel%2C%20Kanchanpur%2C%20Dehri-on-Sone%2C%20Bihar%20821015%2C%20India"
   },
   "media": {
     "couplePhoto": "./assets/images/coupleImage.JPG",
