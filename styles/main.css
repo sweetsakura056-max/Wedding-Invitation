@@ -794,7 +794,7 @@
   font-size: clamp(2rem, 6vw, 3.1rem);
   font-weight: 600;
   line-height: 1.1;
-  color: var(--ink-gold-text);
+  color: var(--ink-cd-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -827,11 +827,18 @@
    Square Wedding Ceremonies (2x2 Grid)
    ========================================================================== */
 .ceremonies-list {
+  --ceremony-gap: clamp(0.85rem, 2.5vw, 1.45rem);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.85rem, 2.5vw, 1.45rem);
+  gap: var(--ceremony-gap);
   max-width: 680px;
   margin: 0 auto;
+}
+
+.ceremony-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc((100% - var(--ceremony-gap)) / 2);
 }
 
 .ceremony-card {

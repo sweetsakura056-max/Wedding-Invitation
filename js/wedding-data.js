@@ -79,6 +79,18 @@ const DEFAULT_FUNCTION_META = {
       hi: 'श्वेत और गुलाबी फूलों के सजे मंडप की सुगंधित छांव में,मंत्रोच्चार और पावन अग्नि की दिव्य ज्योति के संग,सात फेरों और सात जन्मों के वचनों का यह पावन संगम होने जा रहा है।',
     },
   },
+  vidayi: {
+    illustration: 'vidayi',
+    order: 5,
+    subtitle: {
+      en: 'A Heartfelt Farewell & New Beginnings',
+      hi: 'स्नेहिल आशीर्वाद एवं नव जीवन की मंगल शुरुआत',
+    },
+    description: {
+      en: 'With tearful smiles, cherished memories, and endless blessings from her family, the bride steps forward into a beautiful new chapter.',
+      hi: 'नम आँखों, मधुर स्मृतियों और परिवार के अनंत आशीर्वाद के संग वधू अपने नए जीवन की एक सुंदर और मंगलमय शुरुआत की ओर कदम बढ़ाती हैं।',
+    },
+  },
 };
 
 const RELATION_HINDI_DEFAULTS = {

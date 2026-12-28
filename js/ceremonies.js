@@ -43,6 +43,18 @@ const CEREMONY_ILLUSTRATIONS = {
       <path d="M27,32 Q32,36 37,32 Z" fill="#C59B47"/>
     </svg>
   `,
+  vidayi: `
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <line x1="6" y1="30" x2="58" y2="30" stroke="#B88D38" stroke-width="2" stroke-linecap="round"/>
+      <path d="M18,30 Q32,12 46,30 Z" fill="#F6E7E7" stroke="#B88D38" stroke-width="1.6"/>
+      <path d="M20,30 L44,30 L42,46 L22,46 Z" fill="#FFFDF8" stroke="#B88D38" stroke-width="1.5"/>
+      <path d="M26,30 Q32,38 38,30" fill="#F2D5D8" stroke="#C59B47" stroke-width="1"/>
+      <circle cx="32" cy="18" r="2.6" fill="#C59B47"/>
+      <circle cx="14" cy="30" r="2" fill="#DFC484" stroke="#B88D38" stroke-width="0.9"/>
+      <circle cx="50" cy="30" r="2" fill="#DFC484" stroke="#B88D38" stroke-width="0.9"/>
+      <path d="M18,46 L46,46" stroke="#B88D38" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+    </svg>
+  `,
 };
 
 function resolveField(fieldValue, lang) {

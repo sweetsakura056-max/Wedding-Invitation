@@ -102,6 +102,13 @@
       "nameHindi": "विवाह",
       "date": "2027-02-03",
       "time": ""
+    },
+    {
+      "id": "vidayi",
+      "name": "Vidayi",
+      "nameHindi": "विदाई",
+      "date": "2027-02-04",
+      "time": ""
     }
   ],
   "venue": {
