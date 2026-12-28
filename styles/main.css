@@ -1514,7 +1514,7 @@
 
 .family-member-relation {
   font-family: var(--font-sans);
-  font-size: 1.03rem;
+  font-size: 0.78rem;
   color: var(--ink-muted);
 }
 
@@ -1566,7 +1566,7 @@
 
 .relative-board-relation {
   font-family: var(--font-sans);
-  font-size: 0.99rem;
+  font-size: 0.74rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--ink-gold-text);
