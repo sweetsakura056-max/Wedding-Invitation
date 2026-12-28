@@ -1,0 +1,250 @@
+{
+  "bride": {
+    "name": "Pallavi",
+    "nameHindi": "पल्लवी",
+    "parents": [
+      {
+        "name": "Shri. Pramod Kumar Singh",
+        "nameHindi": "श्री प्रमोद कुमार सिंह",
+        "relationship": "Father",
+        "relationshipHindi": "पिता"
+      },
+      {
+        "name": "Smt. Pushpa Singh",
+        "nameHindi": "श्रीमती पुष्पा सिंह",
+        "relationship": "Mother",
+        "relationshipHindi": "माता"
+      }
+    ],
+    "grandparents": [
+      {
+        "name": "Late Smt. Chandrawati Devi",
+        "nameHindi": "स्वर्गीय श्रीमती चंद्रावती देवी",
+        "relationship": "Grandmother",
+        "relationshipHindi": "दादीजी"
+      },
+      {
+        "name": "Late Shri. Mahabir Prasad Singh",
+        "nameHindi": "स्वर्गीय श्री महाबीर प्रसाद सिंह",
+        "relationship": "Grandfather",
+        "relationshipHindi": "दादाजी"
+      }
+    ],
+    "address": "Renukoot, Uttar Pradesh",
+    "siblings": [],
+    "relatives": []
+  },
+  "groom": {
+    "name": "Awanish",
+    "nameHindi": "अवनीश",
+    "parents": [
+      {
+        "name": "Smt. Meena Singh",
+        "nameHindi": "श्रीमती मीना सिंह",
+        "relationship": "Mother",
+        "relationshipHindi": "माता"
+      },
+      {
+        "name": "Shri. Satyendra Prasad Singh",
+        "nameHindi": "श्री सत्येंद्र प्रसाद सिंह",
+        "relationship": "Father",
+        "relationshipHindi": "पिता"
+      }
+    ],
+    "grandparents": [
+      {
+        "name": "Late Smt. Ghunari Devi",
+        "nameHindi": "स्वर्गीय श्रीमती घुनरी देवी",
+        "relationship": "Grandmother",
+        "relationshipHindi": "दादीजी"
+      },
+      {
+        "name": "Late Shri. Ram Belash Singh",
+        "nameHindi": "स्वर्गीय श्री राम बेलाश सिंह",
+        "relationship": "Grandfather",
+        "relationshipHindi": "दादाजी"
+      }
+    ],
+    "address": "Meena Niwas, Lala Colony, Dehri-on-Sone",
+    "siblings": []
+  },
+  "wedding": {
+    "date": "2027-02-03",
+    "startTime": "",
+    "endTime": "",
+    "timezone": "Asia/Kolkata"
+  },
+  "functions": [
+    {
+      "id": "tilak",
+      "name": "Tilak",
+      "nameHindi": "तिलक",
+      "date": "2027-02-02",
+      "time": ""
+    },
+    {
+      "id": "haldi",
+      "name": "Haldi",
+      "nameHindi": "हल्दी",
+      "date": "2027-02-02",
+      "time": ""
+    },
+    {
+      "id": "mehendi",
+      "name": "Mehendi",
+      "nameHindi": "मेहंदी",
+      "date": "2027-02-02",
+      "time": ""
+    },
+    {
+      "id": "marriage",
+      "name": "Marriage",
+      "nameHindi": "विवाह",
+      "date": "2027-02-03",
+      "time": ""
+    }
+  ],
+  "venue": {
+    "name": "Bagicha Banquet & Hotel",
+    "address": "Kanchanpur, Bihar 821015, India",
+    "googleMapsUrl": "https://www.google.com/maps/dir/?api=1&destination=Bagicha%20Banquet%20%26%20Hotel%2C%20Kanchanpur%2C%20Bihar%20821015%2C%20India"
+  },
+  "media": {
+    "couplePhoto": "./assets/images/coupleImage.JPG",
+    "backgroundMusic": "./assets/audio/Aaj_Sajeya.mp3"
+  },
+  "family": {
+    "title": "Bride's Family",
+    "titleHindi": "वधू पक्ष",
+    "brideParents": [
+      {
+        "name": "Smt. Pushpa Singh",
+        "nameHindi": "श्रीमती पुष्पा सिंह"
+      },
+      {
+        "name": "Shri. Pramod Kumar Singh",
+        "nameHindi": "श्री प्रमोद कुमार सिंह"
+      }
+    ],
+    "brideRelatives": [
+      {
+        "name": "Shri. Shobhnath Singh",
+        "nameHindi": "श्री शोभनाथ सिंह",
+        "relationship": "Nana Ji",
+        "relationshipHindi": "नाना जी"
+      },
+      {
+        "name": "Shri. Subhash Singh",
+        "nameHindi": "श्री सुभाष सिंह",
+        "relationship": "Bade Papa",
+        "relationshipHindi": "बड़ा पापा"
+      },
+      {
+        "name": "Shri. Vinod Kumar Singh",
+        "nameHindi": "श्री विनोद कुमार सिंह",
+        "relationship": "Bade Papa",
+        "relationshipHindi": "बड़ा पापा"
+      },
+      {
+        "name": "Shri. Arun Kumar Singh",
+        "nameHindi": "श्री अरुण कुमार सिंह",
+        "relationship": "Chacha",
+        "relationshipHindi": "चाचा"
+      },
+      {
+        "name": "Shri. Rajkumar Verma",
+        "nameHindi": "श्री राजकुमार वर्मा",
+        "relationship": "Fufa Ji",
+        "relationshipHindi": "फूफा जी"
+      },
+      {
+        "name": "Shri. Anuj Kumar Singh",
+        "nameHindi": "श्री अनुज कुमार सिंह",
+        "relationship": "Mama",
+        "relationshipHindi": "मामा"
+      },
+      {
+        "name": "Abhishek Singh",
+        "nameHindi": "अभिषेक सिंह",
+        "relationship": "Cousin",
+        "relationshipHindi": ""
+      },
+      {
+        "name": "Rahul Singh",
+        "nameHindi": "राहुल सिंह",
+        "relationship": "Cousin",
+        "relationshipHindi": ""
+      },
+      {
+        "name": "Neha Singh",
+        "nameHindi": "नेहा सिंह",
+        "relationship": "Sister",
+        "relationshipHindi": "बहन"
+      },
+      {
+        "name": "Anay Anurag",
+        "nameHindi": "अनय अनुराग",
+        "relationship": "Jija Ji",
+        "relationshipHindi": "जीजा जी"
+      },
+      {
+        "name": "Deepak Singh",
+        "nameHindi": "दीपक सिंह",
+        "relationship": "Cousin",
+        "relationshipHindi": ""
+      },
+      {
+        "name": "Rohit Kumar Singh",
+        "nameHindi": "रोहित कुमार सिंह",
+        "relationship": "Cousin",
+        "relationshipHindi": ""
+      },
+      {
+        "name": "Nikhil Kumar Singh",
+        "nameHindi": "निखिल कुमार सिंह",
+        "relationship": "Brother",
+        "relationshipHindi": "भाई"
+      },
+      {
+        "name": "Ravi Singh",
+        "nameHindi": "रवि सिंह",
+        "relationship": "Cousin",
+        "relationshipHindi": ""
+      },
+      {
+        "name": "Ritik Verma",
+        "nameHindi": "रितिक वर्मा",
+        "relationship": "Cousin",
+        "relationshipHindi": ""
+      },
+      {
+        "name": "Simanshu Singh",
+        "nameHindi": "सिमांशु सिंह",
+        "relationship": "Cousin",
+        "relationshipHindi": ""
+      },
+      {
+        "name": "Sanskar Singh",
+        "nameHindi": "संस्कार सिंह",
+        "relationship": "Cousin",
+        "relationshipHindi": ""
+      }
+    ]
+  },
+  "contact": {
+    "phone": [
+      "+919450814909",
+      "+917905780740",
+      "+917007591541"
+    ]
+  },
+  "rsvp": {
+    "enabled": true,
+    "deadline": null,
+    "maxAttendees": null,
+    "provider": "endpoint",
+    "formName": "wedding-rsvp",
+    "endpointUrl": "https://script.google.com/macros/s/AKfycbzHxCcXdoQ7YfXSvdPUV36aFeYKWI9YTT_7L6fxXzbMQ0VcvT6ry_r5lVdcRnoTyr4C8A/exec",
+    "web3formsAccessKey": ""
+  }
+}
