@@ -21,7 +21,7 @@ export const TRANSLATIONS = {
     envelopeInvited: 'You Are Cordially Invited',
     envelopeInvitedHi: 'सादर आमंत्रण',
     envelopeSub: 'The Wedding Celebration of',
-    envelopeBtn: 'Open Your Invitation / निमंत्रण खोलें',
+    envelopeBtn: 'Kindly Tap to Open Invitation',
     envelopeSealHint: 'Tap the royal seal or button to open',
 
     welcomeTagline: 'Two Hearts, One Beautiful Journey.',
@@ -87,7 +87,7 @@ export const TRANSLATIONS = {
     rsvpEyebrow: 'Kindly Respond',
     rsvpHeading: 'RSVP',
     rsvpLead:
-      'Your gracious presence means the world to us. Please share your confirmation below.',
+      'Your presence and blessings will make the day very special. Request you share your presence details to make this moment memorable.',
     rsvpNameLabel: 'Guest Name',
     rsvpNamePlaceholder: 'Enter your full name',
     rsvpAttendanceLabel: 'Will you grace us with your presence?',

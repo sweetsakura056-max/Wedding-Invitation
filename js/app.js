@@ -109,7 +109,7 @@ function initEnvelopeExperience({ petals, music, langHint }) {
 
     envelope.classList.add('is-opening');
 
-    const revealDelay = reducedMotion ? 80 : 1250;
+    const revealDelay = reducedMotion ? 80 : 3000;
     window.setTimeout(() => {
       overlay.classList.add('is-dismissed');
       document.body.classList.remove('envelope-locked');
@@ -251,9 +251,15 @@ function hydrateStaticDetails(config, i18n) {
 
   document.title = `${pairEn} — Royal Wedding Invitation | ${config.date.display.en}`;
 
-  document.querySelectorAll('.wax-monogram, .monogram-emblem, .hero-monogram-text').forEach((el) => {
+  document.querySelectorAll('.monogram-emblem, .hero-monogram-text').forEach((el) => {
     el.textContent = config.couple.monogram;
   });
+
+  const waxInitials = document.querySelectorAll('.wax-monogram .wax-initial');
+  if (waxInitials.length >= 2) {
+    waxInitials[0].textContent = (brideEn || 'P').trim().charAt(0).toUpperCase();
+    waxInitials[1].textContent = (groomEn || 'A').trim().charAt(0).toUpperCase();
+  }
 
   const innerNames = document.querySelector('.inner-card-names');
   const innerDate = document.querySelector('.inner-card-date');
@@ -302,8 +308,10 @@ function hydrateStaticDetails(config, i18n) {
       brideGrandparentsEl.classList.toggle('hindi-text', isHi);
     }
     if (brideAddressEl) {
-      brideAddressEl.textContent = config.couple.bride.address || '';
-      brideAddressEl.hidden = !config.couple.bride.address;
+      const addrText = config.couple.bride.address[lang] || config.couple.bride.address.en;
+      brideAddressEl.textContent = addrText;
+      brideAddressEl.hidden = !addrText;
+      brideAddressEl.classList.toggle('hindi-text', isHi);
     }
 
     const groomNameEl = document.getElementById('heroGroomName');
@@ -328,8 +336,10 @@ function hydrateStaticDetails(config, i18n) {
       groomGrandparentsEl.classList.toggle('hindi-text', isHi);
     }
     if (groomAddressEl) {
-      groomAddressEl.textContent = config.couple.groom.address || '';
-      groomAddressEl.hidden = !config.couple.groom.address;
+      const addrText = config.couple.groom.address[lang] || config.couple.groom.address.en;
+      groomAddressEl.textContent = addrText;
+      groomAddressEl.hidden = !addrText;
+      groomAddressEl.classList.toggle('hindi-text', isHi);
     }
 
     const heroDateEl = document.getElementById('heroWeddingDate');

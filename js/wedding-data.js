@@ -366,7 +366,10 @@ function normalizeWeddingConfig(raw) {
           en: formatNamesPair(brideGrandparents, 'en'),
           hi: formatNamesPair(brideGrandparents, 'hi'),
         },
-        address: String(raw.bride?.address || '').trim(),
+        address: {
+          en: String(raw.bride?.address || '').trim(),
+          hi: String(raw.bride?.addressHindi || raw.bride?.address || '').trim(),
+        },
       },
       groom: {
         en: groomName,
@@ -379,7 +382,10 @@ function normalizeWeddingConfig(raw) {
           en: formatNamesPair(groomGrandparents, 'en'),
           hi: formatNamesPair(groomGrandparents, 'hi'),
         },
-        address: String(raw.groom?.address || '').trim(),
+        address: {
+          en: String(raw.groom?.address || '').trim(),
+          hi: String(raw.groom?.addressHindi || raw.groom?.address || '').trim(),
+        },
       },
       monogram: buildMonogram(brideName, groomName),
       hostNote: {

@@ -132,6 +132,8 @@
   font-size: clamp(1.3rem, 4vw, 1.75rem);
   font-weight: 600;
   letter-spacing: 0;
+  line-height: 1.65;
+  padding: 0.32em 0.16em 0.18em;
 }
 
 .inner-card-date {
@@ -220,8 +222,8 @@
   top: 52%;
   transform: translate(-50%, -50%);
   z-index: 8;
-  width: 84px;
-  height: 84px;
+  width: 92px;
+  height: 92px;
   padding: 0;
   border: none;
   background: transparent;
@@ -257,14 +259,39 @@
 
 .wax-monogram {
   position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.14rem;
   font-family: var(--font-script);
-  font-size: 1.48rem;
+  font-size: 1.72rem;
   font-weight: 400;
-  letter-spacing: 0.02em;
   line-height: 1;
   color: #FFF9E6;
-  text-shadow: 0 1px 2px rgba(75, 48, 8, 0.72);
+  text-shadow: 0 1px 2px rgba(75, 48, 8, 0.82);
   pointer-events: none;
+  white-space: nowrap;
+}
+
+.wax-monogram .wax-initial-p {
+  transform: translateY(-4px);
+}
+
+.wax-monogram .wax-initial-a {
+  transform: translateY(5px);
+}
+
+.wax-heart-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.wax-heart-svg {
+  width: 15px;
+  height: 15px;
+  filter: drop-shadow(0 1px 1px rgba(75, 48, 8, 0.65));
 }
 
 /* Envelope Opening States */
@@ -307,11 +334,16 @@
 
 @media (max-width: 420px) {
   .wax-seal-btn {
-    width: 72px;
-    height: 72px;
+    width: 80px;
+    height: 80px;
   }
   .wax-monogram {
-    font-size: 1.28rem;
+    font-size: 1.48rem;
+    gap: 0.1rem;
+  }
+  .wax-heart-svg {
+    width: 13px;
+    height: 13px;
   }
   .envelope-floral {
     width: 60px;

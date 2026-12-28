@@ -14,6 +14,22 @@
 .hindi-text {
   font-family: var(--font-hindi);
   line-height: 1.75;
+  letter-spacing: 0;
+}
+
+/* Keep Devanagari letters & shirorekha connected when Hindi is selected */
+html[lang="hi"] .invite-eyebrow,
+html[lang="hi"] .section-eyebrow,
+html[lang="hi"] .closing-family-eyebrow,
+html[lang="hi"] .family-group-heading,
+html[lang="hi"] .relatives-board-heading,
+html[lang="hi"] .closing-contact-heading,
+html[lang="hi"] .cd-label,
+html[lang="hi"] .invite-wedding-date,
+html[lang="hi"] .save-date-heading {
+  font-family: var(--font-hindi);
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 /* Metallic Champagne-Gold Text Shimmer */
@@ -24,7 +40,9 @@
   background-clip: text;
   color: transparent;
   display: inline-block;
-  padding-inline: 0.08em;
+  padding: 0.28em 0.16em 0.18em;
+  margin-block: -0.22em -0.1em;
+  line-height: 1.45;
   animation: goldShimmer 7s ease-in-out infinite;
 }
 
@@ -652,9 +670,9 @@
   font-family: var(--font-script);
   font-size: clamp(2.45rem, 7vw, 3.65rem);
   font-weight: 400;
-  line-height: 1.18;
+  line-height: 1.32;
   letter-spacing: 0.015em;
-  padding: 0.04em 0.14em;
+  padding: 0.16em 0.18em 0.12em;
 }
 
 .invite-person-name.hindi-text {
@@ -662,6 +680,9 @@
   font-size: clamp(1.85rem, 5.2vw, 2.65rem);
   font-weight: 600;
   letter-spacing: 0;
+  line-height: 1.6;
+  padding: 0.34em 0.18em 0.2em;
+  margin-block: -0.24em -0.1em;
 }
 
 .invite-person-parents {
@@ -797,6 +818,7 @@
   font-size: clamp(1.85rem, 5.2vw, 2.65rem);
   font-weight: 600;
   letter-spacing: 0;
+  line-height: 1.65;
 }
 
 .save-date-couple .heart-accent {
@@ -1221,6 +1243,8 @@
   font-size: clamp(1.6rem, 4.4vw, 2.25rem);
   font-weight: 600;
   letter-spacing: 0;
+  line-height: 1.65;
+  padding: 0.34em 0.18em 0.2em;
 }
 
 .couple-caption-sub {
@@ -1491,6 +1515,8 @@
   font-size: clamp(1.95rem, 5.5vw, 2.85rem);
   font-weight: 600;
   letter-spacing: 0;
+  line-height: 1.65;
+  padding: 0.34em 0.18em 0.2em;
 }
 
 .closing-quote-en {
