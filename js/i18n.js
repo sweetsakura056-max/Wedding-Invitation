@@ -213,7 +213,7 @@ export const TRANSLATIONS = {
     rsvpMessagePlaceholder: 'वर-वधू के लिए अपना आशीर्वाद या कोई विशेष संदेश लिखें...',
     rsvpSubmitBtn: 'सूचना भेजें',
     rsvpSubmittingBtn: 'भेजा जा रहा है...',
-    rsvpSuccessTitle: 'धन्यवाद!',
+    rsvpSuccessTitle: 'धन्यवाद! आप सपरिवार सादर आमंत्रित हैं। आपकी उपस्थिति एवं आशीर्वाद की प्रतीक्षा रहेगी।',
     rsvpSuccessBody:
       'Thank you! Your RSVP has been received. We warmly look forward to welcoming you.',
     rsvpValidationName: 'कृपया अपना नाम दर्ज करें।',
