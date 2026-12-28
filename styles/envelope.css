@@ -289,8 +289,8 @@
 }
 
 .wax-heart-svg {
-  width: 15px;
-  height: 15px;
+  width: 17px;
+  height: 17px;
   filter: drop-shadow(0 1px 1px rgba(75, 48, 8, 0.65));
 }
 
@@ -342,8 +342,8 @@
     gap: 0.1rem;
   }
   .wax-heart-svg {
-    width: 13px;
-    height: 13px;
+    width: 15px;
+    height: 15px;
   }
   .envelope-floral {
     width: 60px;
