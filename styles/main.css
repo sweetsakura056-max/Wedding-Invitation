@@ -301,7 +301,7 @@
 .section-eyebrow {
   margin: 0 0 0.35rem;
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 1.03rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -320,7 +320,7 @@
 
 .section-lead {
   margin: 0.85rem auto 0;
-  font-size: clamp(0.96rem, 2.5vw, 1.06rem);
+  font-size: clamp(1.21rem, 2.5vw, 1.31rem);
   color: var(--ink-secondary);
 }
 
@@ -532,7 +532,7 @@
 .invite-eyebrow {
   margin: 0 0 0.25rem;
   font-family: var(--font-display);
-  font-size: clamp(0.76rem, 2.2vw, 0.92rem);
+  font-size: clamp(1.01rem, 2.2vw, 1.17rem);
   font-weight: 500;
   letter-spacing: 0.26em;
   text-transform: uppercase;
@@ -541,7 +541,7 @@
 
 .shubh-vivah {
   margin: 0 0 1.25rem;
-  font-size: clamp(0.95rem, 2.6vw, 1.12rem);
+  font-size: clamp(1.2rem, 2.6vw, 1.37rem);
   font-weight: 500;
   color: var(--ink-gold-text);
   letter-spacing: 0.04em;
@@ -576,7 +576,7 @@
 .invite-person-parents {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: clamp(0.84rem, 2.3vw, 0.98rem);
+  font-size: clamp(1.09rem, 2.3vw, 1.23rem);
   font-weight: 500;
   color: var(--ink-primary);
   line-height: 1.45;
@@ -585,7 +585,7 @@
 .invite-person-grandparents {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: clamp(0.78rem, 2.1vw, 0.9rem);
+  font-size: clamp(1.03rem, 2.1vw, 1.15rem);
   font-weight: 400;
   color: var(--ink-primary);
   line-height: 1.45;
@@ -594,7 +594,7 @@
 .invite-person-address {
   margin: 0.1rem 0 0;
   font-family: var(--font-sans);
-  font-size: clamp(0.74rem, 1.9vw, 0.84rem);
+  font-size: clamp(0.99rem, 1.9vw, 1.09rem);
   color: var(--ink-muted);
   letter-spacing: 0.02em;
 }
@@ -625,7 +625,7 @@
   margin: 0 0 0.55rem;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(0.96rem, 2.5vw, 1.14rem);
+  font-size: clamp(1.21rem, 2.5vw, 1.39rem);
   color: var(--ink-secondary);
   max-width: 520px;
 }
@@ -669,7 +669,7 @@
   border-radius: var(--radius-pill);
   background: var(--bg-beige-muted);
   border: 1px solid var(--gold-border-subtle);
-  font-size: 0.84rem;
+  font-size: 1.09rem;
   color: var(--ink-secondary);
 }
 
@@ -739,7 +739,7 @@
 }
 
 .date-hindi {
-  font-size: 0.98rem;
+  font-size: 1.23rem;
   color: var(--ink-gold-text);
 }
 
@@ -761,7 +761,7 @@
 .calendar-footnote {
   margin: 1.15rem 0 0;
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 1.03rem;
   color: var(--ink-muted);
 }
 
@@ -800,7 +800,7 @@
 
 .cd-label {
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: 1.05rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -964,7 +964,7 @@
 
 .ceremony-subtitle {
   margin: 0;
-  font-size: clamp(0.74rem, 1.9vw, 0.88rem);
+  font-size: clamp(0.99rem, 1.9vw, 1.13rem);
   color: var(--ink-muted);
   line-height: 1.35;
   display: -webkit-box;
@@ -982,7 +982,7 @@
   border: 1px solid var(--gold-border-subtle);
   background: var(--bg-ivory);
   font-family: var(--font-sans);
-  font-size: clamp(0.68rem, 1.8vw, 0.8rem);
+  font-size: clamp(0.93rem, 1.8vw, 1.05rem);
   font-weight: 600;
   color: var(--ink-gold-text);
   letter-spacing: 0.02em;
@@ -996,13 +996,13 @@
 
 .ceremony-time-text {
   font-family: var(--font-sans);
-  font-size: clamp(0.66rem, 1.7vw, 0.78rem);
+  font-size: clamp(0.91rem, 1.7vw, 1.03rem);
   color: var(--ink-secondary);
 }
 
 .ceremony-back-title {
   font-family: var(--font-serif);
-  font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+  font-size: clamp(1.2rem, 2.5vw, 1.45rem);
   font-weight: 600;
   color: var(--ink-gold-text);
   line-height: 1.25;
@@ -1010,7 +1010,7 @@
 
 .ceremony-description {
   margin: 0.15rem 0 0.45rem;
-  font-size: clamp(0.72rem, 1.9vw, 0.88rem);
+  font-size: clamp(0.97rem, 1.9vw, 1.13rem);
   line-height: 1.45;
   color: var(--ink-secondary);
 }
@@ -1034,7 +1034,7 @@
 .ceremony-field-label {
   display: block;
   font-family: var(--font-sans);
-  font-size: 0.62rem;
+  font-size: 0.87rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1044,7 +1044,7 @@
 
 .ceremony-field-value {
   display: block;
-  font-size: clamp(0.7rem, 1.8vw, 0.84rem);
+  font-size: clamp(0.95rem, 1.8vw, 1.09rem);
   color: var(--ink-primary);
 }
 
@@ -1133,7 +1133,7 @@
 }
 
 .couple-caption-sub {
-  font-size: 0.92rem;
+  font-size: 1.17rem;
   color: var(--ink-secondary);
 }
 
@@ -1144,7 +1144,7 @@
   background: var(--bg-beige-muted);
   border: 1px solid var(--gold-border-subtle);
   font-family: var(--font-sans);
-  font-size: 0.74rem;
+  font-size: 0.99rem;
   color: var(--ink-muted);
 }
 
@@ -1177,7 +1177,7 @@
 
 .venue-hindi {
   margin: 0.35rem 0 1.4rem;
-  font-size: 0.96rem;
+  font-size: 1.21rem;
   color: var(--ink-gold-text);
 }
 
@@ -1189,7 +1189,7 @@
 .venue-note {
   margin: 0.9rem 0 0;
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: 1.05rem;
   color: var(--ink-muted);
 }
 
@@ -1225,7 +1225,7 @@
 
 .form-label {
   font-family: var(--font-sans);
-  font-size: 0.86rem;
+  font-size: 1.11rem;
   font-weight: 600;
   color: #000000;
 }
@@ -1330,7 +1330,7 @@
 .rsvp-feedback {
   padding: 0.95rem 1.1rem;
   border-radius: var(--radius-sm);
-  font-size: 0.92rem;
+  font-size: 1.17rem;
   line-height: 1.55;
 }
 
@@ -1416,14 +1416,14 @@
 
 .closing-host {
   margin: 0;
-  font-size: 0.94rem;
+  font-size: 1.19rem;
   color: var(--ink-gold-text);
 }
 
 .rsvp-deadline-note {
   margin: 0.5rem 0 0;
   font-family: var(--font-sans);
-  font-size: 0.84rem;
+  font-size: 1.09rem;
   font-weight: 600;
   color: var(--ink-gold-text);
 }
@@ -1437,7 +1437,7 @@
 .closing-family-eyebrow {
   margin: 0 0 0.3rem;
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 1.03rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1463,7 +1463,7 @@
 
 .closing-family-welcome-hi {
   margin: 0;
-  font-size: 0.96rem;
+  font-size: 1.21rem;
   color: var(--ink-muted);
 }
 
@@ -1479,7 +1479,7 @@
 .family-group-heading {
   margin: 0 0 0.65rem;
   font-family: var(--font-sans);
-  font-size: 0.74rem;
+  font-size: 0.99rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1514,7 +1514,7 @@
 
 .family-member-relation {
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 1.03rem;
   color: var(--ink-muted);
 }
 
@@ -1531,7 +1531,7 @@
 .relatives-board-heading {
   margin: 0 0 0.9rem;
   font-family: var(--font-sans);
-  font-size: 0.76rem;
+  font-size: 1.01rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1566,7 +1566,7 @@
 
 .relative-board-relation {
   font-family: var(--font-sans);
-  font-size: 0.74rem;
+  font-size: 0.99rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--ink-gold-text);
@@ -1577,13 +1577,13 @@
   padding-top: 1.15rem;
   border-top: 1px dashed rgba(197, 155, 71, 0.35);
   font-family: var(--font-sans);
-  font-size: 0.84rem;
+  font-size: 1.09rem;
   color: var(--ink-secondary);
 }
 
 .closing-contact-heading {
   margin: 0 0 0.7rem;
-  font-size: 0.74rem;
+  font-size: 0.99rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1607,7 +1607,7 @@
   background: var(--bg-ivory);
   color: var(--ink-primary);
   text-decoration: none;
-  font-size: 0.84rem;
+  font-size: 1.09rem;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 

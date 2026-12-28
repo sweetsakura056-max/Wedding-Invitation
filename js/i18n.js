@@ -99,7 +99,7 @@ export const TRANSLATIONS = {
     rsvpSubmittingBtn: 'Sending...',
     rsvpSuccessTitle: 'Thank You! Your RSVP Has Been Received.',
     rsvpSuccessBody:
-      'धन्यवाद! आपका उत्तर सफलतापूर्वक प्राप्त हो गया है। हम आपका हार्दिक स्वागत करने के लिए उत्सुक हैं।',
+      'धन्यवाद! आप सपरिवार सादर आमंत्रित हैं। आपकी उपस्थिति एवं आशीर्वाद की प्रतीक्षा रहेगी।',
     rsvpValidationName: 'Please enter your name.',
     rsvpValidationAttendance: 'Please select whether you will attend.',
     rsvpErrorNotConfigured:
@@ -213,7 +213,7 @@ export const TRANSLATIONS = {
     rsvpMessagePlaceholder: 'वर-वधू के लिए अपना आशीर्वाद या कोई विशेष संदेश लिखें...',
     rsvpSubmitBtn: 'सूचना भेजें',
     rsvpSubmittingBtn: 'भेजा जा रहा है...',
-    rsvpSuccessTitle: 'धन्यवाद! आपकी उपस्थिति सूचना प्राप्त हो गई है।',
+    rsvpSuccessTitle: 'धन्यवाद!',
     rsvpSuccessBody:
       'Thank you! Your RSVP has been received. We warmly look forward to welcoming you.',
     rsvpValidationName: 'कृपया अपना नाम दर्ज करें।',

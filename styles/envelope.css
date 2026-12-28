@@ -57,7 +57,7 @@
 
 .envelope-hindi-eyebrow {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 1.2rem;
   letter-spacing: 0.04em;
   color: var(--ink-gold-text);
 }
@@ -113,7 +113,7 @@
 }
 
 .inner-card-shubh {
-  font-size: 0.85rem;
+  font-size: 1.1rem;
   color: var(--ink-gold-text);
 }
 
@@ -137,7 +137,7 @@
 .inner-card-date {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 0.98rem;
+  font-size: 1.23rem;
   color: var(--ink-secondary);
   letter-spacing: 0.08em;
 }
@@ -301,7 +301,7 @@
 
 .envelope-hint {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 1.1rem;
   color: var(--ink-muted);
 }
 
